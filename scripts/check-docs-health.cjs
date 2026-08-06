@@ -8,7 +8,6 @@ const token = process.env.DOCS_HEALTH_TOKEN || process.env.GH_TOKEN || process.e
 const repos = (process.env.DOCS_PROJECT_REPOS || [
   "artisansApp_backend",
   "artisansApp_frontend",
-  "CraftMatchExpo",
   "CraftMatch_Verification_Portal",
 ].join(","))
   .split(",")
@@ -16,6 +15,10 @@ const repos = (process.env.DOCS_PROJECT_REPOS || [
   .filter(Boolean);
 
 const requiredFiles = [
+  "documentation/README.md",
+];
+
+const openWikiLeftovers = [
   ".openwikiignore",
   "openwiki/INSTRUCTIONS.md",
   "scripts/openwiki-runner.cjs",
@@ -102,9 +105,9 @@ function encodeURIComponentPath(path) {
   return path.split("/").map(encodeURIComponent).join("/");
 }
 
-async function getLatestOpenWikiCommit(repo) {
+async function getLatestDocCommit(repo) {
   try {
-    const commits = await request("GET", `/repos/${owner}/${repo}/commits?path=openwiki&per_page=1`);
+    const commits = await request("GET", `/repos/${owner}/${repo}/commits?path=documentation/README.md&per_page=1`);
     return Array.isArray(commits) && commits.length > 0 ? commits[0] : null;
   } catch (error) {
     if (error.statusCode === 409 || error.statusCode === 404) {
@@ -129,30 +132,33 @@ async function inspectRepo(repo) {
     }
   }
 
+  for (const path of openWikiLeftovers) {
+    if (await fileExists(repo, path)) {
+      problems.push(`Leftover OpenWiki file found: \`${path}\`. Please delete it.`);
+    }
+  }
+
   try {
     const packageJson = await getJsonFile(repo, "package.json");
     const scripts = packageJson.scripts || {};
     const devDependencies = packageJson.devDependencies || {};
-    if (!scripts["docs:wiki:init"]) {
-      problems.push("Missing `docs:wiki:init` package script.");
+    if (scripts["docs:wiki:init"] || scripts["docs:wiki:update"]) {
+      problems.push("Leftover OpenWiki scripts in `package.json`.");
     }
-    if (!scripts["docs:wiki:update"]) {
-      problems.push("Missing `docs:wiki:update` package script.");
-    }
-    if (!devDependencies.openwiki) {
-      problems.push("Missing `openwiki` dev dependency.");
+    if (devDependencies.openwiki) {
+      problems.push("Leftover `openwiki` dev dependency in `package.json`.");
     }
   } catch (error) {
     problems.push(`Could not inspect \`package.json\`: ${error.message}`);
   }
 
-  const latestCommit = await getLatestOpenWikiCommit(repo);
+  const latestCommit = await getLatestDocCommit(repo);
   if (!latestCommit) {
-    warnings.push("No commit history found for `openwiki/` yet.");
+    warnings.push("No commit history found for `documentation/README.md` yet.");
   } else {
     const committedAt = latestCommit.commit && latestCommit.commit.committer && latestCommit.commit.committer.date;
     if (committedAt && daysSince(committedAt) > 45) {
-      warnings.push(`\`openwiki/\` has not changed in ${daysSince(committedAt)} days.`);
+      warnings.push(`\`documentation/README.md\` has not changed in ${daysSince(committedAt)} days.`);
     }
   }
 
@@ -171,7 +177,7 @@ function renderReport(results) {
 
   for (const result of results) {
     const status = result.problems.length > 0 ? "Needs attention" : "OK";
-    const notes = [...result.problems, ...result.warnings].join("<br>") || "OpenWiki maintenance setup found.";
+    const notes = [...result.problems, ...result.warnings].join("<br>") || "Documentation setup found.";
     lines.push(`| \`${result.repo}\` | ${status} | ${notes} |`);
   }
 

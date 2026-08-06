@@ -6,17 +6,13 @@ Repo-specific implementation docs live in the repo that owns the implementation.
 
 Product-wide docs live in `CraftMatch_Docs`.
 
-## Generated docs
+## Documentation files
 
 Each app repo maintains:
 
-- `openwiki/INSTRUCTIONS.md`
-- `.openwikiignore`
-- `scripts/openwiki-runner.cjs`
-- `docs:wiki:init` and `docs:wiki:update` package scripts
-- `.github/workflows/openwiki-update.yml`
+- `documentation/README.md`
 
-Generated wiki updates should arrive as pull requests. Review them like code, especially when generated docs describe auth, data access, payments, verification, or user-visible behavior.
+Documentation updates should be maintained manually during development. Review them like code, especially when docs describe auth, data access, payments, verification, or user-visible behavior.
 
 ## Shared docs
 
@@ -31,9 +27,9 @@ Update shared docs when a change affects more than one repo, including:
 
 ## Scope discipline
 
-Generated docs must not describe the whole platform as if one repo owns it. Cross-repo behavior should be labeled as an integration boundary unless the claim is backed by checked-in source.
+Repo-owned docs must not describe the whole platform as if one repo owns it. Cross-repo behavior should be labeled as an integration boundary unless the claim is backed by checked-in source.
 
-Shared docs may summarize product-wide behavior, but should link back to repo-owned generated docs for implementation details.
+Shared docs may summarize product-wide behavior, but should link back to repo-owned documentation for implementation details.
 
 ## Secrets
 

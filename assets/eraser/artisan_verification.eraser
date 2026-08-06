@@ -1,0 +1,15 @@
+// CraftMatch Artisan Verification Flow (Eraser.io Sequence Diagram)
+
+sequenceDiagram
+Artisan [icon: user] > ExpressAPI [icon: server]: 1. POST /api/verification/handoff
+ExpressAPI > Artisan: 2. Return 32-byte Crypto Handoff Token (5-min TTL)
+Artisan > VerificationPortal [icon: layout]: 3. Navigate to Portal with Token
+VerificationPortal > ExpressAPI: 4. POST /api/verification/handoff/exchange
+ExpressAPI > VerificationPortal: 5. Return Prefilled Applicant Context
+VerificationPortal > VerificationPortal: 6. Capture Ghana Card, Selfies, Trade & References
+VerificationPortal > ExpressAPI: 7. POST /api/verification/me/application & Documents
+ExpressAPI > SupabaseDB [icon: database]: 8. Store Application (status: pending)
+Admin [icon: shield] > VerificationPortal: 9. Inspect Ghana Card & Call References
+Admin > ExpressAPI: 10. PATCH /api/verification/admin/applications/:id/status (approved)
+ExpressAPI > SupabaseDB: 11. Transaction: Role = 'worker', is_verified = true
+ExpressAPI > Artisan: 12. Send FCM Approval Push Notification

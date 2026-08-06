@@ -1,0 +1,18 @@
+// CraftMatch Customer Booking & Escrow Flow (Eraser.io Diagram-as-Code)
+
+stateDiagram-v2
+Draft [label: "Draft (Customer starts wizard)"]
+Open [label: "Open (Job posted with Idempotency Key)"]
+Matched [label: "Matched (Worker quote submitted & accepted)"]
+InProgress [label: "In Progress (Work active, GPS tracking)"]
+WorkDonePending [label: "Work Done Pending (Proof photo uploaded)"]
+Completed [label: "Completed (Customer approves completion)"]
+Paid [label: "Settled (Escrow released: 90% Artisan, 10% Platform)"]
+
+Draft > Open: POST /api/jobs/create
+Open > Matched: POST /api/jobs/:id/applications/:appId/accept
+Matched > InProgress: Worker en-route & arrives
+InProgress > WorkDonePending: POST /api/jobs/:id/confirm-work-done
+WorkDonePending > Completed: POST /api/jobs/:id/approve-completion
+Completed > Paid: Managed Escrow Settlement
+Paid > [*]

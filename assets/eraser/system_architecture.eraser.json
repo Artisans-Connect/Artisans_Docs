@@ -1,0 +1,199 @@
+{
+  "theme": "dark",
+  "elements": [
+    {
+      "type": "diagram",
+      "diagramType": "freeform-diagram",
+      "freeformElements": [
+        {
+          "id": "c1",
+          "tag": "Container",
+          "x": 50,
+          "y": 50,
+          "width": 900,
+          "height": 160,
+          "label": "Client Applications Tier"
+        },
+        {
+          "id": "f1",
+          "tag": "Shape",
+          "x": 80,
+          "y": 90,
+          "width": 240,
+          "height": 80,
+          "texts": [
+            {
+              "text": "Flutter Client App\n(artisansApp_frontend)"
+            }
+          ],
+          "icon": "flutter"
+        },
+        {
+          "id": "e1",
+          "tag": "Shape",
+          "x": 380,
+          "y": 90,
+          "width": 240,
+          "height": 80,
+          "texts": [
+            {
+              "text": "Expo Mobile App\n(CraftMatchExpo)"
+            }
+          ],
+          "icon": "react"
+        },
+        {
+          "id": "v1",
+          "tag": "Shape",
+          "x": 680,
+          "y": 90,
+          "width": 240,
+          "height": 80,
+          "texts": [
+            {
+              "text": "Verification Portal\n(CraftMatch_Verification_Portal)"
+            }
+          ],
+          "icon": "layout"
+        },
+        {
+          "id": "c2",
+          "tag": "Container",
+          "x": 50,
+          "y": 270,
+          "width": 900,
+          "height": 160,
+          "label": "API Gateway Tier"
+        },
+        {
+          "id": "a1",
+          "tag": "Shape",
+          "x": 80,
+          "y": 310,
+          "width": 240,
+          "height": 80,
+          "texts": [
+            {
+              "text": "Express.js API Gateway\n(artisansApp_backend)"
+            }
+          ],
+          "icon": "nodejs"
+        },
+        {
+          "id": "auth1",
+          "tag": "Shape",
+          "x": 380,
+          "y": 310,
+          "width": 240,
+          "height": 80,
+          "texts": [
+            {
+              "text": "Supabase Auth & RBAC"
+            }
+          ],
+          "icon": "lock"
+        },
+        {
+          "id": "ai1",
+          "tag": "Shape",
+          "x": 680,
+          "y": 310,
+          "width": 240,
+          "height": 80,
+          "texts": [
+            {
+              "text": "Gemini 3.5 Flash AI Engine"
+            }
+          ],
+          "icon": "cpu"
+        },
+        {
+          "id": "c3",
+          "tag": "Container",
+          "x": 50,
+          "y": 490,
+          "width": 900,
+          "height": 160,
+          "label": "Data & Storage Tier"
+        },
+        {
+          "id": "db1",
+          "tag": "Shape",
+          "x": 80,
+          "y": 530,
+          "width": 240,
+          "height": 80,
+          "texts": [
+            {
+              "text": "Supabase PostgreSQL 14.5"
+            }
+          ],
+          "icon": "postgresql"
+        },
+        {
+          "id": "st1",
+          "tag": "Shape",
+          "x": 380,
+          "y": 530,
+          "width": 240,
+          "height": 80,
+          "texts": [
+            {
+              "text": "Supabase Object Storage"
+            }
+          ],
+          "icon": "folder"
+        },
+        {
+          "id": "fcm1",
+          "tag": "Shape",
+          "x": 680,
+          "y": 530,
+          "width": 240,
+          "height": 80,
+          "texts": [
+            {
+              "text": "Firebase Cloud Messaging"
+            }
+          ],
+          "icon": "bell"
+        },
+        {
+          "id": "r1",
+          "tag": "Relationship",
+          "from": "f1",
+          "to": "a1",
+          "label": "REST & Realtime"
+        },
+        {
+          "id": "r2",
+          "tag": "Relationship",
+          "from": "e1",
+          "to": "a1",
+          "label": "REST API"
+        },
+        {
+          "id": "r3",
+          "tag": "Relationship",
+          "from": "v1",
+          "to": "a1",
+          "label": "Handoff Exchange"
+        },
+        {
+          "id": "r4",
+          "tag": "Relationship",
+          "from": "a1",
+          "to": "db1",
+          "label": "RLS & Prisma"
+        },
+        {
+          "id": "r5",
+          "tag": "Relationship",
+          "from": "a1",
+          "to": "fcm1",
+          "label": "Push Alerts"
+        }
+      ]
+    }
+  ]
+}

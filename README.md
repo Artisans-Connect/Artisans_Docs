@@ -8,22 +8,30 @@ Repo-specific implementation docs live beside the code that owns them. This repo
 
 | Area | Source of truth |
 | --- | --- |
-| Backend API, database, auth, jobs, notifications | `artisansApp_backend/openwiki/` |
-| Flutter/web frontend behavior | `artisansApp_frontend/openwiki/` |
-| Expo mobile app behavior | `CraftMatchExpo/openwiki/` |
-| Verification/admin portal behavior | `CraftMatch_Verification_Portal/openwiki/` |
+| Backend API, database, auth, jobs, notifications | `artisansApp_backend/documentation/` |
+| Flutter/web frontend behavior | `artisansApp_frontend/documentation/` |
+| Verification/admin portal behavior | `CraftMatch_Verification_Portal/documentation/` |
 | Product-wide architecture and flows | This repository |
 
 ## Start here
 
-- [Repository map](repo-map.md)
-- [Generated wiki index](generated-wiki-index.md)
-- [System overview](architecture/system-overview.md)
-- [Repository boundaries](architecture/repository-boundaries.md)
-- [Documentation maintenance policy](docs-maintenance-policy.md)
+- [Supervisor Presentation & Project Defense Guide](SUPERVISOR_PRESENTATION_GUIDE.md)
+- [Product Feature Matrix & MVP Scope Boundaries](PRODUCT_FEATURE_MATRIX.md)
+- [Beyond MVP — Future Architecture & Deferred Implementations](architecture/beyond-mvp-future-architecture.md)
+- [Diagram Generation & MCP Server Integration Guide](DIAGRAM_GENERATION_AND_MCP_GUIDE.md)
+- [System Overview & Platform Architecture](architecture/system-overview.md)
+- [Product Data Flow Architecture](architecture/data-flow.md)
+- [Authentication & Role-Based Access (RBAC)](architecture/auth-and-roles.md)
+- [Artisan Onboarding Flow](product-flows/artisan-onboarding.md)
+- [Customer Booking & Job Lifecycle Flow](product-flows/customer-booking.md)
+- [Verification Review & Admin Workflow Flow](product-flows/verification-review.md)
+- [Notifications & Realtime Messaging Flow](product-flows/notifications.md)
+- [Repository Map](repo-map.md)
+- [Generated Wiki Index](generated-wiki-index.md)
+- [Documentation Maintenance Policy](docs-maintenance-policy.md)
 
 ## Maintenance model
 
-Each application repository owns its generated OpenWiki documentation and runs a scheduled GitHub Action to refresh it. This shared docs repository runs a weekly health check to confirm every repo still has the expected documentation maintenance setup.
+Each application repository owns its manually maintained `documentation/README.md` file. This shared docs repository runs a scheduled GitHub Action to confirm every repo still has its documentation file present.
 
-For private organization repositories, add a `DOCS_HEALTH_TOKEN` secret to this repo with read access to the project repositories and issue write access to this docs repo. If the repos are public, the default `GITHUB_TOKEN` may be enough for read checks.
+For private organization repositories, add a `DOCS_HEALTH_TOKEN` secret to this repo with read access to the project repositories and issue write access to this docs repo.

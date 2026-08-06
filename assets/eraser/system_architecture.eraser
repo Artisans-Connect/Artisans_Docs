@@ -1,0 +1,32 @@
+// CraftMatch System Architecture (Eraser.io Diagram-as-Code)
+
+Clients [icon: monitor, color: blue] {
+  FlutterApp [icon: flutter, label: "Flutter Client App (artisansApp_frontend)"]
+  ExpoApp [icon: react, label: "Expo Mobile App (CraftMatchExpo)"]
+  VerificationPortal [icon: layout, label: "Verification Portal (CraftMatch_Verification_Portal)"]
+}
+
+BackendGateway [icon: server, color: green] {
+  ExpressAPI [icon: nodejs, label: "Express.js API Gateway (artisansApp_backend)"]
+  JWTAuth [icon: lock, label: "Supabase JWT Auth & RBAC Middleware"]
+  GeminiAI [icon: cpu, label: "Gemini 3.5 Flash AI Intent Engine"]
+}
+
+DataInfrastructure [icon: database, color: orange] {
+  PostgreSQL [icon: postgresql, label: "Supabase PostgreSQL 14.5 DB"]
+  SupabaseStorage [icon: folder, label: "Supabase Object Storage (verification-docs)"]
+  FirebaseFCM [icon: bell, label: "Firebase Cloud Messaging (FCM)"]
+  EscrowFramework [icon: credit-card, label: "Managed Marketplace Escrow Framework (PSP Pending)"]
+}
+
+// Flow Connections
+FlutterApp > ExpressAPI: REST & Realtime Sync
+ExpoApp > ExpressAPI: REST API Calls
+VerificationPortal > ExpressAPI: Handoff Exchange & Admin API
+
+ExpressAPI > JWTAuth: Validate Bearer Tokens
+ExpressAPI > GeminiAI: Query Natural Language Intent
+ExpressAPI > PostgreSQL: RLS & Prisma Queries
+VerificationPortal > SupabaseStorage: Upload Ghana Card Identity Docs
+ExpressAPI > FirebaseFCM: Dispatch Push Alerts
+ExpressAPI > EscrowFramework: Deposit & Payout Settlement
