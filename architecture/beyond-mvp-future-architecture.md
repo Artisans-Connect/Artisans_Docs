@@ -13,6 +13,7 @@ The current system treats every job identically — a 30-minute tap repair and a
 - Three job modes: `ASAP`, `Scheduled`, `Flexible`
 - Single linear lifecycle: searching → matching → arrived → in progress → completed
 - One-shot completion: worker submits, client approves, done
+- The **Scheduled** mode already serves as a lightweight stepping stone toward project-type work — clients can plan jobs for specific future dates and workers commit in advance, which mirrors the planning aspect of longer engagements
 
 ### What's Needed
 Three distinct job types, each with its own lifecycle:
@@ -23,7 +24,7 @@ Three distinct job types, each with its own lifecycle:
 | **Project** | Days to months | Milestone, daily, or total | Painting, tiling, fence building, cabinets |
 | **Retainer** | Weeks to months | Recurring (weekly/monthly) | Hotel plumber, estate electrician, office cleaner |
 
-The current system already handles **Instant Jobs** well. **Project** and **Retainer** jobs require different completion flows, billing logic, and UI.
+The current system handles **Instant Jobs** well, and the **Scheduled** mode partially bridges toward **Project Jobs**. Full **Project** and **Retainer** support requires different completion flows, billing logic, and UI.
 
 ---
 
@@ -72,27 +73,7 @@ A client hiring a mason to build a fence needs to pay in phases, verify each pha
 
 ---
 
-## 4. Escrow & Payment Processing
-
-### Why It Matters
-Currently, CraftMatch shows prices but doesn't process payments. Money changes hands off-platform (cash or mobile money). This means no payment guarantees, no platform revenue, and no financial protection for either party.
-
-### What Exists Today
-- Pricing engine calculating fees (base + distance + urgency) in GHS
-- Worker quote system with transparent breakdowns
-- Budget fields on jobs (fixed, range, negotiable)
-- **No payment gateway, no transaction recording, no escrow**
-
-### What's Needed
-- **Payment gateway**: Paystack or Hubtel for Ghana (Mobile Money: MTN MoMo, Vodafone Cash, AirtelTigo Money + cards)
-- **Escrow flow**: Client authorizes hold → funds held → worker completes → client approves → platform deducts commission → worker receives payout
-- **Transaction ledger**: Full record of holds, releases, refunds, and fees
-- **Worker payout system**: Automated mobile money disbursements
-- **Regulatory**: Bank of Ghana EMI compliance
-
----
-
-## 5. Contract Management
+## 4. Contract Management
 
 ### Why It Matters
 For project and retainer jobs, both parties need a written agreement on scope, timeline, payment terms, and responsibilities before work begins. Without this, disputes are unresolvable.
@@ -111,7 +92,7 @@ For project and retainer jobs, both parties need a written agreement on scope, t
 
 ---
 
-## 6. Anti-Disintermediation Strategies
+## 5. Anti-Disintermediation Strategies
 
 ### Why It Matters
 Once a client meets an artisan, both have incentive to bypass the platform — the client avoids fees, the artisan keeps full payment. This "leakage" kills marketplace businesses.
@@ -125,14 +106,14 @@ Once a client meets an artisan, both have incentive to bypass the platform — t
 | Communication (in-app chat) | ✅ Built |
 | Transparency (live GPS tracking) | ✅ Built |
 | Engagement (push notifications) | ✅ Built |
+| Escrow protection (funds held until completion) | ✅ Built |
+| Payment convenience (in-app payments, receipts) | ✅ Built |
 
-### What's Needed to Strengthen Retention
+### What's Needed to Strengthen Retention Further
 | Strategy | Description |
 |---|---|
-| **Escrow protection** | Money held safely; released on verified completion |
 | **Dispute resolution** | Platform mediates when things go wrong — off-platform, you're on your own |
 | **Warranty on platform work** | 30-day workmanship guarantee, only for platform bookings |
-| **Payment convenience** | Installments, invoices, digital receipts — easier than cash |
 | **Project management value** | Timeline, milestones, progress photos — leaving means losing this tooling |
 | **Phone number masking** | Parties communicate without exchanging real numbers |
 | **Loyalty incentives** | Discounts for repeat platform use, artisan tier badges |
@@ -141,10 +122,10 @@ Once a client meets an artisan, both have incentive to bypass the platform — t
 
 ---
 
-## 7. Dispute Resolution System
+## 6. Dispute Resolution System
 
 ### Why It Matters
-Without escrow and dispute resolution, the platform can't protect either party when things go wrong.
+Even with escrow in place, the platform needs a formal process for handling disagreements — poor work quality, incomplete jobs, or no-shows.
 
 ### What Exists Today
 - Job termination request flow with staged cancellation fees
@@ -158,7 +139,7 @@ Without escrow and dispute resolution, the platform can't protect either party w
 
 ---
 
-## 8. Insurance & Warranty Framework
+## 7. Insurance & Warranty Framework
 
 ### Why It Matters
 "What if the electrician's wiring causes a fire next week?" A warranty tied to platform bookings is a powerful retention tool and trust builder.
@@ -171,7 +152,7 @@ Without escrow and dispute resolution, the platform can't protect either party w
 
 ---
 
-## 9. Retainer & Recurring Engagement Model
+## 8. Retainer & Recurring Engagement Model
 
 ### Why It Matters
 A hotel hiring a plumber for 6 months or an office needing a cleaner three times a week — these recurring engagements need a fundamentally different model than one-off bookings.
@@ -188,7 +169,7 @@ A hotel hiring a plumber for 6 months or an office needing a cleaner three times
 
 ---
 
-## 10. Advanced Billing Models
+## 9. Advanced Billing Models
 
 ### Why It Matters
 The current system only supports fixed price, price range, or negotiable. Real artisan work needs more.
@@ -205,10 +186,10 @@ The current system only supports fixed price, price range, or negotiable. Real a
 
 ---
 
-## 11. Platform Fee & Revenue Model
+## 10. Platform Fee & Revenue Model
 
 ### Why It Matters
-The platform needs revenue to be sustainable. Currently there is no mechanism to collect fees.
+With the payment system now in place, the platform can collect fees. The revenue model still needs to be finalized and configured.
 
 | Fee Type | Amount | When |
 |---|---|---|
@@ -219,7 +200,7 @@ The platform needs revenue to be sustainable. Currently there is no mechanism to
 
 ---
 
-## 12. Additional Deferred Features
+## 11. Additional Deferred Features
 
 | Feature | Description |
 |---|---|
@@ -230,7 +211,7 @@ The platform needs revenue to be sustainable. Currently there is no mechanism to
 
 ---
 
-## 13. Phased Artisan Vertical Expansion
+## 12. Phased Artisan Vertical Expansion
 
 ### Recommended Rollout Order
 
@@ -250,13 +231,12 @@ The platform needs revenue to be sustainable. Currently there is no mechanism to
 
 | Feature | Business Impact | Effort | Priority |
 |---|---|---|---|
+| ~~Escrow & payments~~ | ~~🔴 Critical~~ | ~~Very High~~ | ✅ **Done** |
 | Job classification (instant/project) | 🔴 Critical | Medium | **P0** |
-| Escrow & payments | 🔴 Critical | Very High | **P0** |
 | Milestone system | 🔴 Critical | High | **P1** |
-| Platform fee collection | 🔴 Critical | Low | **P1** |
+| Platform fee configuration | 🔴 Critical | Low | **P1** |
 | Contract management | 🟡 Important | Medium | **P2** |
 | Dispute resolution | 🟡 Important | Medium | **P2** |
-| Anti-disintermediation features | 🟡 Important | Varies | **P2** |
 | Trade-specific workflows | 🟡 Important | High | **P2** |
 | Advanced billing models | 🟡 Important | Medium | **P2** |
 | Warranty system | 🟢 Nice-to-have | Low | **P3** |
