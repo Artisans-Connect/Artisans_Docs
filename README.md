@@ -16,6 +16,7 @@ Repo-specific implementation docs live beside the code that owns them. This repo
 ## Start here
 
 - [Supervisor Presentation & Project Defense Guide](SUPERVISOR_PRESENTATION_GUIDE.md)
+- [Panel Defense Questions & Missed Items](PANEL_DEFENSE_QUESTIONS.md)
 - [Supervisor UX & Research Brief Checklist](SUPERVISOR_RESEARCH_BRIEF_CHECKLIST.md)
 - [Product Feature Matrix & MVP Scope Boundaries](PRODUCT_FEATURE_MATRIX.md)
 - [Beyond MVP — Future Architecture & Deferred Implementations](architecture/beyond-mvp-future-architecture.md)
