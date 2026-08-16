@@ -39,6 +39,7 @@ To ensure high reliability and operational focus for the **Kumasi (KNUST campus 
 | **Phone Number Masking & Invoicing** | Dedicated VOIP/SMS masking infrastructure is cost-prohibitive for the initial beta cohort. | In-app messaging and direct phone contact for verified users. | **Phase 3 Expansion** |
 | **Workmanship Warranty & Claims System** | Formally backed 30-day warranty policies require legal underwriting and dedicated claims adjusters. | Managed dispute review by admin portal reviewers. | **Phase 3 Expansion** |
 | **Material Procurement & Parts Tracking** | Itemized material receipts and inventory management add friction for single-visit repair jobs. | Total quoted price inclusive of labour and estimated materials. | **Phase 3 Expansion** |
+| **Machine-Learned Price Prediction** | Reliable prediction needs enough completed transactional history to avoid training on guesses, disputes, or early-market noise. | Category defaults, artisan quotes, negotiation records, extra charges, completion amounts, and settlement history can become future model training data. | **Phase 3 Expansion** |
 | **Client Micro-Financing** | Partnering with Ghanaian fintechs for consumer repair loans requires regulatory credit approval. | Direct cash or mobile money payment between parties. | **Phase 5 Future** |
 | **Expo Mobile App Migration (`CraftMatchExpo`)** | React Native/Expo migration is an ongoing secondary track. | **Flutter application ([`artisansApp_frontend`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_frontend)) is the official launch product**. | **Post-Beta Release** |
 
@@ -62,6 +63,7 @@ quadrantChart
     "Atomic Job Acceptance": [0.3, 0.7]
     "Paystack PSP Integration": [0.7, 0.85]
     "Milestone Project Lifecycles": [0.8, 0.75]
+    "ML Price Prediction": [0.55, 0.7]
     "Trade-Specific Workflows": [0.75, 0.6]
     "Phone Number Masking": [0.6, 0.4]
     "Multi-Trade Orchestration": [0.85, 0.35]

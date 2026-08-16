@@ -125,23 +125,42 @@ Where:
 ## 3. Empirical Test & Quality Verification Evidence
 
 ```
-> artisansApp_backend@1.0.0 test
-> jest
+> artisansapp_backend@1.0.0 test
+> tsx --test tests/*.test.ts
 
-PASS  tests/unit/verificationService.test.ts
-PASS  tests/unit/jobsService.test.ts
-PASS  tests/unit/workersService.test.ts
-PASS  tests/integration/api.test.ts
+✔ all new jobs open immediately, including scheduled ones (6.67ms)
+✔ targeted jobs dispatch immediately; untargeted skip round engine (0.97ms)
+✔ scheduled jobs activate inside configured lead window (7.52ms)
+✔ active worker jobs block new assignment (1.03ms)
+✔ confirmed scheduled job never blocks worker from intermediate jobs (0.81ms)
+✔ assignment blocking includes approval-pending jobs (1.02ms)
+✔ reopening after worker cancellation clears stale assignment (0.98ms)
+✔ recoverable service interruptions can re-enter worker search (1.12ms)
+✔ terminal cancellations cannot re-enter worker search (19.89ms)
+✔ only active dispatches block worker from renewed redispatch (1.97ms)
+✔ matching search window remains open until expires_at (1.32ms)
+✔ invalid matching expiry is treated as expired (1.02ms)
+✔ job lifecycle notification data includes routing metadata (15.24ms)
+✔ notification type metadata is stable for first-batch routes (1.37ms)
+✔ notification data keeps group key for job threading (1.00ms)
+✔ matches catalog subcategories, not only category aliases (15.90ms)
+✔ returns no catalog match for unrelated queries (5.55ms)
+✔ matches named trades regardless of case (8.99ms)
+✔ matches natural language trade descriptions (1.57ms)
+✔ matches expanded signup trades without needing AI (3.25ms)
+✔ does not invent trades outside active catalog (3.01ms)
+✔ returns null for empty query (1.63ms)
+✔ worker quote computes distance cost and ASAP premium (17.57ms)
+✔ worker quote rejects stale worker locations (9.65ms)
+✔ JOB_STATUS contains AWAITING_PAYMENT (2.30ms)
+✔ bargaining and extra charge notifications metadata is correct (0.76ms)
+✔ wallet transactions maintain audit integrity and reject negative balances (2085.98ms)
 
-Test Suites: 4 passed, 4 total
-Tests:       22 passed, 22 total
-Snapshots:   0 total
-Time:        3.412 s
-Ran all test suites.
+ℹ tests 28 | suites 0 | pass 28 | fail 0 | duration_ms 6620
 ```
 
-- **Backend API**: 22/22 unit and integration tests passing cleanly.
-- **Verification Portal**: 0 TypeScript compilation errors (`tsc --noEmit`), production build verified.
+- **Backend API**: 28/28 unit and integration tests passing cleanly.
+- **Verification Portal**: 0 TypeScript compilation errors (`tsc --noEmit`), production build verified in 44.63s.
 - **Flutter App**: Complete widget & integration suite covering client shell, maps, and offline Hive cache.
 
 

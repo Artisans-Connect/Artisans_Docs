@@ -200,7 +200,68 @@ With the payment system now in place, the platform can collect fees. The revenue
 
 ---
 
-## 11. Additional Deferred Features
+## 11. Data-Driven Price Prediction
+
+### Why It Matters
+Early marketplace pricing can rely on category defaults, artisan quotes, and manual negotiation. As CraftMatch completes more jobs, the platform should use real transaction history to make pricing smarter and fairer.
+
+The long-term goal is a machine learning pricing model that predicts realistic price ranges for new jobs based on what similar completed jobs actually cost.
+
+This improves:
+
+- **Customer confidence**: clients see realistic expectations before posting.
+- **Artisan fairness**: workers are guided by market evidence instead of pressure to underquote.
+- **Marketplace efficiency**: better estimates reduce failed negotiations and abandoned jobs.
+- **Revenue planning**: platform fees, deposits, and settlement expectations become easier to forecast.
+
+### What Exists Today
+- Category and subcategory pricing defaults
+- Artisan quote submission
+- Negotiation and extra-charge records
+- Job completion and settlement records
+- Location, urgency, category, subcategory, worker rating, accepted quote, and final amount data that can later become model features
+
+### What's Needed
+The future pricing system should train on accumulated transactional data after the platform has enough completed jobs to avoid learning from guesses or early-market noise.
+
+Potential model inputs:
+
+| Feature | Why It Matters |
+|---|---|
+| Job category and subcategory | Different trades have different baseline prices |
+| Job description and extracted intent | Helps distinguish simple work from complex work |
+| Location and travel distance | Transport cost affects artisan pricing |
+| Urgency mode | ASAP work usually carries a premium |
+| Historical accepted quotes | Shows what customers actually accept |
+| Final settlement amount | Captures extra charges and completed-job reality |
+| Worker experience, rating, and reliability | Higher-trust workers may command different rates |
+| Season, weekday, and time patterns | Demand may change during semesters, holidays, weekends, or emergencies |
+| Dispute or refund outcome | Prevents bad transactions from becoming bad training data |
+
+The model should initially return a **price range**, not one fixed number. A range is easier to defend, supports negotiation, and avoids pretending artisan work is perfectly predictable.
+
+### Guardrails
+- Do not train on identity documents, private phone numbers, exact home addresses, or other unnecessary sensitive fields.
+- Exclude disputed, refunded, fraudulent, or abnormal jobs unless they are deliberately labeled.
+- Keep human override available for artisans and admins.
+- Present predictions as guidance, not forced pricing.
+- Monitor for bias against new artisans, new service areas, or lower-income neighborhoods.
+- Keep explainability: show users whether category, distance, urgency, or complexity drove the estimate.
+
+### Future Output
+The pricing engine should eventually provide:
+
+- expected minimum and maximum price
+- confidence level
+- explanation factors such as distance, urgency, category, and complexity
+- warning when a quote is unusually high or unusually low
+- recommended deposit and platform fee suggestions
+
+This turns CraftMatch's transaction history into a learning asset. The more successful jobs the platform completes, the better its pricing intelligence becomes.
+
+---
+
+## 12. Additional Deferred Features
 
 | Feature | Description |
 |---|---|
@@ -211,7 +272,7 @@ With the payment system now in place, the platform can collect fees. The revenue
 
 ---
 
-## 12. Phased Artisan Vertical Expansion
+## 13. Phased Artisan Vertical Expansion
 
 ### Recommended Rollout Order
 
@@ -239,6 +300,7 @@ With the payment system now in place, the platform can collect fees. The revenue
 | Dispute resolution | 🟡 Important | Medium | **P2** |
 | Trade-specific workflows | 🟡 Important | High | **P2** |
 | Advanced billing models | 🟡 Important | Medium | **P2** |
+| Data-driven price prediction | 🟡 Important | Medium | **P2** |
 | Warranty system | 🟢 Nice-to-have | Low | **P3** |
 | Retainer model | 🟢 Nice-to-have | Medium | **P3** |
 | Material tracking | 🟢 Nice-to-have | Low | **P3** |
