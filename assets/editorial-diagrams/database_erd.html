@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CraftMatch — Database Entity Relationship Diagram (14 Core Tables)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FFF8F0;
+      --paper-card: #FFFFFF;
+      --ink: #2C2418;
+      --muted: #5C5243;
+      --soft: #8A7D6D;
+      --rule: rgba(44, 36, 24, 0.12);
+      --rule-solid: #D6C8B4;
+      --accent: #C15A3D;
+      --accent-tint: rgba(193, 90, 61, 0.08);
+      --gold: #E6A017;
+      --link: #2E5AA8;
+      --success: #00875A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      max-width: 900px;
+    }
+    .eyebrow {
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 38px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .diagram-container {
+      background: var(--paper-card);
+      border: 1px solid var(--rule-solid);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 24px rgba(44, 36, 24, 0.04);
+      max-width: 1160px;
+      width: 100%;
+      overflow-x: auto;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="eyebrow">Database Schema · Relational Model</div>
+    <h1>Supabase PostgreSQL Schema (14 Core Tables)</h1>
+    <p class="subtitle">Entity relationship map detailing primary keys, foreign constraints, immutable escrow audit ledgers, and Row-Level Security (RLS) domains.</p>
+  </div>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 1060 680" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#5C5243" />
+        </marker>
+        <marker id="arrow-accent" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#C15A3D" />
+        </marker>
+        <marker id="arrow-link" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2E5AA8" />
+        </marker>
+      </defs>
+
+      <!-- CONNECTORS (Drawn behind boxes) -->
+      <!-- profiles -> workers -->
+      <path d="M 190,145 V 195" fill="none" stroke="#C15A3D" stroke-width="1.2" marker-end="url(#arrow-accent)" />
+      <!-- profiles -> jobs (client_id) -->
+      <path d="M 270,95 H 420" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <!-- jobs -> job_applications -->
+      <path d="M 640,95 H 770" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <!-- jobs -> job_escrow_balances -->
+      <path d="M 530,195 V 255" fill="none" stroke="#C15A3D" stroke-width="1.4" marker-end="url(#arrow-accent)" />
+      <!-- job_escrow_balances -> escrow_ledger -->
+      <path d="M 530,365 V 425" fill="none" stroke="#C15A3D" stroke-width="1.4" marker-end="url(#arrow-accent)" />
+      <!-- profiles -> user_wallets -->
+      <path d="M 190,305 V 365" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <!-- user_wallets -> wallet_transactions -->
+      <path d="M 190,475 V 535" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <!-- jobs -> job_extra_charges -->
+      <path d="M 640,145 H 770" fill="none" stroke="#E6A017" stroke-width="1.2" marker-end="url(#arrow)" />
+      <!-- jobs -> job_disputes -->
+      <path d="M 640,175 H 770" fill="none" stroke="#BA1A1A" stroke-width="1.2" marker-end="url(#arrow)" />
+      <!-- profiles -> verification_applications -->
+      <path d="M 270,125 H 340 Q 348,125 348,133 V 500 Q 348,508 356,508 H 420" fill="none" stroke="#2E5AA8" stroke-width="1.2" marker-end="url(#arrow-link)" />
+
+      <!-- TABLE 1: profiles (Core Identity) -->
+      <rect x="50" y="45" width="220" height="100" rx="8" fill="#FFFFFF" stroke="#C15A3D" stroke-width="1.4" />
+      <rect x="50" y="45" width="220" height="26" rx="8" fill="rgba(193, 90, 61, 0.08)" />
+      <text x="65" y="62" fill="#C15A3D" font-size="11" font-family="'Geist Mono', monospace" font-weight="700">profiles (Master Identity)</text>
+      <text x="65" y="85" fill="#2C2418" font-size="10" font-family="'Geist Mono', monospace"><tspan fill="#C15A3D">PK</tspan> id: uuid</text>
+      <text x="65" y="101" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">full_name, phone, role</text>
+      <text x="65" y="117" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">is_verified, fcm_token</text>
+
+      <!-- TABLE 2: workers (Artisan State) -->
+      <rect x="50" y="195" width="220" height="110" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1.2" />
+      <rect x="50" y="195" width="220" height="26" rx="8" fill="rgba(44, 36, 24, 0.04)" />
+      <text x="65" y="212" fill="#2C2418" font-size="11" font-family="'Geist Mono', monospace" font-weight="700">workers</text>
+      <text x="65" y="235" fill="#2C2418" font-size="10" font-family="'Geist Mono', monospace"><tspan fill="#C15A3D">PK/FK</tspan> id: uuid -> profiles.id</text>
+      <text x="65" y="251" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">rating (numeric), total_jobs</text>
+      <text x="65" y="267" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">skills (text[]), service_areas</text>
+      <text x="65" y="283" fill="#00875A" font-size="9" font-family="'Geist Mono', monospace">current_lat, current_lng, location_at</text>
+
+      <!-- TABLE 3: jobs (Core Transaction) -->
+      <rect x="420" y="45" width="220" height="150" rx="8" fill="#FFFFFF" stroke="#C15A3D" stroke-width="1.4" />
+      <rect x="420" y="45" width="220" height="26" rx="8" fill="rgba(193, 90, 61, 0.08)" />
+      <text x="435" y="62" fill="#C15A3D" font-size="11" font-family="'Geist Mono', monospace" font-weight="700">jobs (13-State Machine)</text>
+      <text x="435" y="85" fill="#2C2418" font-size="10" font-family="'Geist Mono', monospace"><tspan fill="#C15A3D">PK</tspan> id: uuid</text>
+      <text x="435" y="101" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace"><tspan fill="#C15A3D">FK</tspan> client_id: uuid -> profiles.id</text>
+      <text x="435" y="117" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace"><tspan fill="#C15A3D">FK</tspan> assigned_worker_id: uuid</text>
+      <text x="435" y="133" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">category_id, address_label</text>
+      <text x="435" y="149" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">status: job_status (13 states)</text>
+      <text x="435" y="165" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">budget_type, budget_fixed</text>
+
+      <!-- TABLE 4: job_applications (Quotes) -->
+      <rect x="770" y="45" width="240" height="90" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
+      <rect x="770" y="45" width="240" height="26" rx="8" fill="rgba(44, 36, 24, 0.04)" />
+      <text x="785" y="62" fill="#2C2418" font-size="11" font-family="'Geist Mono', monospace" font-weight="700">job_applications (Quotes)</text>
+      <text x="785" y="85" fill="#2C2418" font-size="10" font-family="'Geist Mono', monospace"><tspan fill="#C15A3D">PK</tspan> id: uuid · <tspan fill="#C15A3D">FK</tspan> job_id, worker_id</text>
+      <text x="785" y="101" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">proposed_rate, total_quote</text>
+      <text x="785" y="117" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">status: pending / accepted / declined</text>
+
+      <!-- TABLE 5: job_extra_charges -->
+      <rect x="770" y="150" width="240" height="80" rx="8" fill="#FFFFFF" stroke="#E6A017" stroke-width="1.2" />
+      <rect x="770" y="150" width="240" height="24" rx="8" fill="rgba(230, 160, 23, 0.08)" />
+      <text x="785" y="166" fill="#E6A017" font-size="10.5" font-family="'Geist Mono', monospace" font-weight="700">job_extra_charges (+GH₵ 30)</text>
+      <text x="785" y="188" fill="#2C2418" font-size="9.5" font-family="'Geist Mono', monospace"><tspan fill="#C15A3D">PK</tspan> id: uuid · <tspan fill="#C15A3D">FK</tspan> job_id, worker_id</text>
+      <text x="785" y="204" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">amount: numeric(10,2), status</text>
+
+      <!-- TABLE 6: job_disputes -->
+      <rect x="770" y="245" width="240" height="80" rx="8" fill="#FFFFFF" stroke="#BA1A1A" stroke-width="1" />
+      <rect x="770" y="245" width="240" height="24" rx="8" fill="rgba(186, 26, 26, 0.06)" />
+      <text x="785" y="261" fill="#BA1A1A" font-size="10.5" font-family="'Geist Mono', monospace" font-weight="700">job_disputes (Arbitration)</text>
+      <text x="785" y="283" fill="#2C2418" font-size="9.5" font-family="'Geist Mono', monospace"><tspan fill="#C15A3D">PK</tspan> id: uuid · <tspan fill="#C15A3D">FK</tspan> job_id, opened_by</text>
+      <text x="785" y="299" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">reason, evidence_urls, status</text>
+
+      <!-- TABLE 7: job_escrow_balances (Escrow Ring-Fence) -->
+      <rect x="420" y="255" width="220" height="110" rx="8" fill="rgba(193, 90, 61, 0.06)" stroke="#C15A3D" stroke-width="1.4" />
+      <rect x="420" y="255" width="220" height="26" rx="8" fill="rgba(193, 90, 61, 0.12)" />
+      <text x="435" y="272" fill="#C15A3D" font-size="11" font-family="'Geist Mono', monospace" font-weight="700">job_escrow_balances</text>
+      <text x="435" y="295" fill="#2C2418" font-size="10" font-family="'Geist Mono', monospace"><tspan fill="#C15A3D">PK/FK</tspan> job_id: uuid -> jobs.id</text>
+      <text x="435" y="311" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">deposit_amount: numeric(10,2)</text>
+      <text x="435" y="327" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">gross_amount, extra_charges_total</text>
+      <text x="435" y="343" fill="#00875A" font-size="9" font-family="'Geist Mono', monospace">status: held / released / refunded</text>
+
+      <!-- TABLE 8: escrow_ledger (Immutable Financial Ledger) -->
+      <rect x="420" y="425" width="220" height="110" rx="8" fill="#FFFFFF" stroke="#C15A3D" stroke-width="1.2" />
+      <rect x="420" y="425" width="220" height="26" rx="8" fill="rgba(193, 90, 61, 0.08)" />
+      <text x="435" y="442" fill="#C15A3D" font-size="11" font-family="'Geist Mono', monospace" font-weight="700">escrow_ledger (Audit Trail)</text>
+      <text x="435" y="465" fill="#2C2418" font-size="10" font-family="'Geist Mono', monospace"><tspan fill="#C15A3D">PK</tspan> id: uuid · <tspan fill="#C15A3D">FK</tspan> job_id</text>
+      <text x="435" y="481" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">amount: numeric(10,2)</text>
+      <text x="435" y="497" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">entry_type: deposit_hold / payout_release</text>
+      <text x="435" y="513" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">reference_id, created_at</text>
+
+      <!-- TABLE 9: user_wallets -->
+      <rect x="50" y="365" width="220" height="110" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
+      <rect x="50" y="365" width="220" height="26" rx="8" fill="rgba(44, 36, 24, 0.04)" />
+      <text x="65" y="382" fill="#2C2418" font-size="11" font-family="'Geist Mono', monospace" font-weight="700">user_wallets</text>
+      <text x="65" y="405" fill="#2C2418" font-size="10" font-family="'Geist Mono', monospace"><tspan fill="#C15A3D">PK/FK</tspan> user_id: uuid -> profiles.id</text>
+      <text x="65" y="421" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">available_balance: numeric(10,2)</text>
+      <text x="65" y="437" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">pending_balance: numeric(10,2)</text>
+      <text x="65" y="453" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">currency: 'GHS'</text>
+
+      <!-- TABLE 10: wallet_transactions -->
+      <rect x="50" y="535" width="220" height="90" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
+      <rect x="50" y="535" width="220" height="26" rx="8" fill="rgba(44, 36, 24, 0.04)" />
+      <text x="65" y="552" fill="#2C2418" font-size="11" font-family="'Geist Mono', monospace" font-weight="700">wallet_transactions</text>
+      <text x="65" y="575" fill="#2C2418" font-size="10" font-family="'Geist Mono', monospace"><tspan fill="#C15A3D">PK</tspan> id: uuid · <tspan fill="#C15A3D">FK</tspan> wallet_id</text>
+      <text x="65" y="591" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">amount, transaction_type: credit/debit</text>
+      <text x="65" y="607" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">description, created_at</text>
+
+      <!-- TABLE 11: verification_applications -->
+      <rect x="420" y="555" width="220" height="90" rx="8" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1.2" />
+      <rect x="420" y="555" width="220" height="26" rx="8" fill="rgba(46, 90, 168, 0.08)" />
+      <text x="435" y="572" fill="#2E5AA8" font-size="10.5" font-family="'Geist Mono', monospace" font-weight="700">verification_applications</text>
+      <text x="435" y="595" fill="#2C2418" font-size="10" font-family="'Geist Mono', monospace"><tspan fill="#C15A3D">PK</tspan> id: uuid · <tspan fill="#C15A3D">FK</tspan> user_id</text>
+      <text x="435" y="611" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">application_number: CM-APP-XXXXXX</text>
+      <text x="435" y="627" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">status: pending/approved/rejected</text>
+
+      <!-- TABLE 12: verification_audit_logs -->
+      <rect x="680" y="555" width="240" height="90" rx="8" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1" />
+      <rect x="680" y="555" width="240" height="26" rx="8" fill="rgba(46, 90, 168, 0.08)" />
+      <text x="695" y="572" fill="#2E5AA8" font-size="10.5" font-family="'Geist Mono', monospace" font-weight="700">verification_audit_logs</text>
+      <text x="695" y="595" fill="#2C2418" font-size="10" font-family="'Geist Mono', monospace"><tspan fill="#C15A3D">PK</tspan> id: uuid · <tspan fill="#C15A3D">FK</tspan> verification_id</text>
+      <text x="695" y="611" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">admin_id, admin_name, action</text>
+      <text x="695" y="627" fill="#5C5243" font-size="9" font-family="'Geist Mono', monospace">notes, created_at</text>
+    </svg>
+  </div>
+
+</body>
+</html>

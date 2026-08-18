@@ -1,0 +1,123 @@
+<svg viewBox="0 0 1020 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Arrow marker -->
+        <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#5C5243" />
+        </marker>
+        <marker id="arrow-accent" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#C15A3D" />
+        </marker>
+        <marker id="arrow-link" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2E5AA8" />
+        </marker>
+      </defs>
+
+      <!-- ZONES / TIERS -->
+      <!-- Tier 1: Client Surfaces -->
+      <rect x="30" y="30" width="960" height="120" rx="12" fill="rgba(44, 36, 24, 0.02)" stroke="rgba(44, 36, 24, 0.10)" stroke-width="0.8" />
+      <rect x="50" y="24" width="130" height="14" rx="2" fill="#FFFFFF" />
+      <text x="115" y="35" fill="#8A7D6D" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle" letter-spacing="0.14em">CLIENT SURFACES</text>
+
+      <!-- Tier 2: API Gateway & Coordination -->
+      <rect x="30" y="180" width="960" height="240" rx="12" fill="rgba(44, 36, 24, 0.02)" stroke="rgba(44, 36, 24, 0.10)" stroke-width="0.8" />
+      <rect x="50" y="174" width="180" height="14" rx="2" fill="#FFFFFF" />
+      <text x="140" y="185" fill="#8A7D6D" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle" letter-spacing="0.14em">GATEWAY & BUSINESS SERVICES</text>
+
+      <!-- Tier 3: Cloud & Persistence -->
+      <rect x="30" y="450" width="960" height="140" rx="12" fill="rgba(44, 36, 24, 0.02)" stroke="rgba(44, 36, 24, 0.10)" stroke-width="0.8" />
+      <rect x="50" y="444" width="170" height="14" rx="2" fill="#FFFFFF" />
+      <text x="135" y="455" fill="#8A7D6D" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle" letter-spacing="0.14em">DATA & CLOUD INFRASTRUCTURE</text>
+
+      <!-- CONNECTORS (Drawn behind nodes) -->
+      <!-- Mobile Client -> Express Gateway -->
+      <path d="M 180,120 V 160 Q 180,168 188,168 H 500 Q 508,168 508,176 V 210" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <!-- Web Client -> Express Gateway -->
+      <path d="M 510,120 V 210" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <!-- Verification Portal -> Express Gateway -->
+      <path d="M 840,120 V 160 Q 840,168 832,168 H 518 Q 510,168 510,176 V 210" fill="none" stroke="#2E5AA8" stroke-width="1.2" marker-end="url(#arrow-link)" />
+
+      <!-- Gateway -> Recommendation Engine -->
+      <path d="M 430,245 H 240 Q 232,245 232,253 V 285" fill="none" stroke="#C15A3D" stroke-width="1.2" marker-end="url(#arrow-accent)" />
+      <!-- Gateway -> Negotiation Engine -->
+      <path d="M 470,280 V 285" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <!-- Gateway -> Escrow Settlement -->
+      <path d="M 550,280 V 285" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <!-- Gateway -> Verification Service -->
+      <path d="M 590,245 H 780 Q 788,245 788,253 V 285" fill="none" stroke="#2E5AA8" stroke-width="1.2" marker-end="url(#arrow-link)" />
+
+      <!-- Services -> Database & Storage -->
+      <path d="M 232,355 V 420 Q 232,428 240,428 H 360 Q 368,428 368,436 V 480" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <path d="M 470,355 V 480" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <path d="M 550,355 V 480" fill="none" stroke="#C15A3D" stroke-width="1.2" marker-end="url(#arrow-accent)" />
+      <path d="M 788,355 V 480" fill="none" stroke="#2E5AA8" stroke-width="1.2" marker-end="url(#arrow-link)" />
+      <path d="M 870,355 V 420 Q 870,428 862,428 H 780 Q 772,428 772,436 V 480" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" stroke-dasharray="4,3" />
+
+      <!-- NODES: TIER 1 CLIENT SURFACES -->
+      <!-- Flutter Mobile App -->
+      <rect x="60" y="55" width="240" height="65" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
+      <text x="75" y="75" fill="#C15A3D" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.1em">MOBILE APP (FLUTTER)</text>
+      <text x="75" y="93" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="600">Client & Worker Shells</text>
+      <text x="75" y="108" fill="#5C5243" font-size="10" font-family="'Geist Mono', monospace">Android / iOS / Hive Cache</text>
+
+      <!-- Flutter Web PWA -->
+      <rect x="390" y="55" width="240" height="65" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
+      <text x="405" y="75" fill="#8A7D6D" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.1em">WEB CLIENT (PWA)</text>
+      <text x="405" y="93" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="600">Zero-Install Instant Web</text>
+      <text x="405" y="108" fill="#5C5243" font-size="10" font-family="'Geist Mono', monospace">Wasm / Mapbox Canvas</text>
+
+      <!-- React Verification Portal -->
+      <rect x="720" y="55" width="240" height="65" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
+      <text x="735" y="75" fill="#2E5AA8" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.1em">ADMIN PORTAL (REACT/VITE)</text>
+      <text x="735" y="93" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="600">Verification & Governance</text>
+      <text x="735" y="108" fill="#5C5243" font-size="10" font-family="'Geist Mono', monospace">32B Handoff Token Exchange</text>
+
+      <!-- NODES: TIER 2 GATEWAY & SERVICES -->
+      <!-- Central API Gateway (Focal Node 1) -->
+      <rect x="430" y="210" width="160" height="70" rx="8" fill="rgba(193, 90, 61, 0.06)" stroke="#C15A3D" stroke-width="1.4" />
+      <text x="445" y="230" fill="#C15A3D" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.1em">API GATEWAY</text>
+      <text x="445" y="248" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="700">Express.js API</text>
+      <text x="445" y="265" fill="#5C5243" font-size="10" font-family="'Geist Mono', monospace">JWT RBAC / Idempotency</text>
+
+      <!-- Matching & Recommendation Engine (Focal Node 2) -->
+      <rect x="140" y="285" width="185" height="70" rx="8" fill="#FFFFFF" stroke="#C15A3D" stroke-width="1.2" />
+      <text x="155" y="305" fill="#C15A3D" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.1em">SPATIAL DISPATCH</text>
+      <text x="155" y="323" fill="#2C2418" font-size="12" font-family="'Geist', sans-serif" font-weight="600">Recommendation Heuristic</text>
+      <text x="155" y="340" fill="#5C5243" font-size="9.5" font-family="'Geist Mono', monospace">4-Factor / Min-Max (46ms)</text>
+
+      <!-- Protected Bargaining Engine -->
+      <rect x="345" y="285" width="160" height="70" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
+      <text x="360" y="305" fill="#8A7D6D" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.1em">BARGAINING</text>
+      <text x="360" y="323" fill="#2C2418" font-size="12" font-family="'Geist', sans-serif" font-weight="600">Negotiation Engine</text>
+      <text x="360" y="340" fill="#5C5243" font-size="9.5" font-family="'Geist Mono', monospace">Masked Phone Bargaining</text>
+
+      <!-- Escrow & Settlement Engine -->
+      <rect x="525" y="285" width="160" height="70" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
+      <text x="540" y="305" fill="#E6A017" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.1em">ESCROW & WALLET</text>
+      <text x="540" y="323" fill="#2C2418" font-size="12" font-family="'Geist', sans-serif" font-weight="600">Settlement Ledger</text>
+      <text x="540" y="340" fill="#5C5243" font-size="9.5" font-family="'Geist Mono', monospace">20% Hold + 48h Release</text>
+
+      <!-- Identity Verification Service -->
+      <rect x="705" y="285" width="165" height="70" rx="8" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1" />
+      <text x="720" y="305" fill="#2E5AA8" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.1em">TRUST & IDENTITY</text>
+      <text x="720" y="323" fill="#2C2418" font-size="12" font-family="'Geist', sans-serif" font-weight="600">Verification Service</text>
+      <text x="720" y="340" fill="#5C5243" font-size="9.5" font-family="'Geist Mono', monospace">Ghana Card / Audit Trail</text>
+
+      <!-- NODES: TIER 3 DATA & PERSISTENCE -->
+      <!-- Supabase PostgreSQL Database (Focal Node 3) -->
+      <rect x="300" y="480" width="280" height="80" rx="8" fill="#FFFFFF" stroke="#C15A3D" stroke-width="1.4" />
+      <text x="320" y="502" fill="#C15A3D" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.1em">PRIMARY DATA STORE</text>
+      <text x="320" y="522" fill="#2C2418" font-size="14" font-family="'Geist', sans-serif" font-weight="700">Supabase PostgreSQL 14.5</text>
+      <text x="320" y="542" fill="#5C5243" font-size="10" font-family="'Geist Mono', monospace">14 Relational Tables / PostGIS / RLS</text>
+
+      <!-- Supabase Storage & Push -->
+      <rect x="620" y="480" width="220" height="80" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
+      <text x="635" y="502" fill="#8A7D6D" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.1em">STORAGE & PUSH</text>
+      <text x="635" y="522" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="600">Cloud Storage & FCM</text>
+      <text x="635" y="542" fill="#5C5243" font-size="10" font-family="'Geist Mono', monospace">S3 Docs / Push Alert Channel</text>
+
+      <!-- AI Intent Engine -->
+      <rect x="80" y="480" width="180" height="80" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" stroke-dasharray="4,3" />
+      <text x="95" y="502" fill="#8A7D6D" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.1em">AI INTENT ENGINE</text>
+      <text x="95" y="522" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="600">Gemini 3.5 Flash</text>
+      <text x="95" y="542" fill="#5C5243" font-size="10" font-family="'Geist Mono', monospace">50+ Ghanaian Trade Aliases</text>
+    </svg>

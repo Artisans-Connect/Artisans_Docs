@@ -1,12 +1,32 @@
-# Eraser.io Native Files & Diagram Integration Guide
+# CraftMatch Diagram Generation & Visual Architecture Guide
 
-**Document Purpose:** Master guide for working with generated native **Eraser.io** files (`.eraser.json`, `.eraser.md`), live editable canvas links, and connecting the official Eraser Model Context Protocol (MCP) server.
+**Document Purpose:** Master guide for working with the **Editorial `diagram-design` Suite** (standalone HTML/SVG diagrams) and the native **Eraser.io** assets (`.eraser.json`, `.eraser.md`, live canvas links).
 
 ---
 
-## 1. Generated Native Eraser.io Files
+## 1. Editorial `diagram-design` Suite (Publication-Grade HTML & SVG)
 
-The following native Eraser.io canvas JSON and Markdown files have been generated and stored in [`CraftMatch_Docs/assets/eraser/`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Docs/assets/eraser):
+The platform includes a collection of 6 editorial-grade, brand-aligned diagrams stored in [`CraftMatch_Docs/assets/editorial-diagrams/`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Docs/assets/editorial-diagrams):
+
+| Diagram Title | HTML Canvas (Interactive View) | Standalone SVG (Embedding) | Visual Type |
+|---|---|---|---|
+| **System Architecture Topology** | [`system_architecture.html`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Docs/assets/editorial-diagrams/system_architecture.html) | [`svg/system_architecture.svg`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Docs/assets/editorial-diagrams/svg/system_architecture.svg) | Architecture / Layered Gateway |
+| **13-State Job & Escrow Lifecycle** | [`customer_booking_lifecycle.html`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Docs/assets/editorial-diagrams/customer_booking_lifecycle.html) | [`svg/customer_booking_lifecycle.svg`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Docs/assets/editorial-diagrams/svg/customer_booking_lifecycle.svg) | State Machine / Flowchart |
+| **Ghana Card Verification Sequence** | [`artisan_verification_sequence.html`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Docs/assets/editorial-diagrams/artisan_verification_sequence.html) | [`svg/artisan_verification_sequence.svg`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Docs/assets/editorial-diagrams/svg/artisan_verification_sequence.svg) | Sequence / Token Handoff |
+| **Protected In-App Bargaining** | [`negotiation_and_settlement.html`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Docs/assets/editorial-diagrams/negotiation_and_settlement.html) | [`svg/negotiation_and_settlement.svg`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Docs/assets/editorial-diagrams/svg/negotiation_and_settlement.svg) | Sequence / Anti-Circumvention |
+| **Concentric Dispatch & Fairness** | [`spatial_dispatch_ladder.html`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Docs/assets/editorial-diagrams/spatial_dispatch_ladder.html) | [`svg/spatial_dispatch_ladder.svg`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Docs/assets/editorial-diagrams/svg/spatial_dispatch_ladder.svg) | Spatial Concentric Ladder |
+| **Supabase PostgreSQL Schema** | [`database_erd.html`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Docs/assets/editorial-diagrams/database_erd.html) | [`svg/database_erd.svg`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Docs/assets/editorial-diagrams/svg/database_erd.svg) | Entity Relationship (14 Tables) |
+
+### Design Tokens & Aesthetics:
+- **Brand Palette:** Terracotta (`#C15A3D`), Kente Gold (`#E6A017`), Dark Brown (`#2C2418`), Warm Off-White (`#FFF8F0`), Success Green (`#00875A`), Link Blue (`#2E5AA8`).
+- **Typography:** `Instrument Serif` (Headings), `Geist` (Sans-serif nodes), `Geist Mono` (Ports, commands, table keys).
+- **Format:** Zero external runtime dependencies, 100% self-contained inline SVG and CSS.
+
+---
+
+## 2. Generated Native Eraser.io Files
+
+Native Eraser.io canvas JSON and Markdown files are stored in [`CraftMatch_Docs/assets/eraser/`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Docs/assets/eraser):
 
 | File Name | File Format | How to Use in Eraser.io | Path |
 | --- | --- | --- | --- |
@@ -17,7 +37,7 @@ The following native Eraser.io canvas JSON and Markdown files have been generate
 
 ---
 
-## 2. One-Click Live Editable Canvas Links
+## 3. One-Click Live Editable Canvas Links
 
 Click any of these links to instantly spawn a live, editable canvas document in your [Eraser.io](https://app.eraser.io) account:
 
@@ -27,7 +47,7 @@ Click any of these links to instantly spawn a live, editable canvas document in 
 
 ---
 
-## 3. Official Eraser Remote MCP Configuration
+## 4. Official Eraser Remote MCP Configuration
 
 To query and modify Eraser canvas documents automatically via AI, ensure the server entry is present in your `.gemini/config/mcp_config.json`:
 
@@ -40,14 +60,4 @@ To query and modify Eraser canvas documents automatically via AI, ensure the ser
     }
   }
 }
-```
-
----
-
-## 4. Re-generating Eraser Files
-
-Run the automated script anytime to regenerate all native `.eraser.json` and `.eraser.md` files:
-
-```bash
-node CraftMatch_Docs/scripts/generate-eraser-files.cjs
 ```

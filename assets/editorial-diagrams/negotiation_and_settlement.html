@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CraftMatch — In-App Protected Bargaining & Escrow Settlement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FFF8F0;
+      --paper-card: #FFFFFF;
+      --ink: #2C2418;
+      --muted: #5C5243;
+      --soft: #8A7D6D;
+      --rule: rgba(44, 36, 24, 0.12);
+      --rule-solid: #D6C8B4;
+      --accent: #C15A3D;
+      --accent-tint: rgba(193, 90, 61, 0.08);
+      --gold: #E6A017;
+      --gold-tint: rgba(230, 160, 23, 0.08);
+      --success: #00875A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      max-width: 900px;
+    }
+    .eyebrow {
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 38px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .diagram-container {
+      background: var(--paper-card);
+      border: 1px solid var(--rule-solid);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 24px rgba(44, 36, 24, 0.04);
+      max-width: 1140px;
+      width: 100%;
+      overflow-x: auto;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="eyebrow">Anti-Circumvention · Settlement Workflow</div>
+    <h1>Protected In-App Price Bargaining & Settlement</h1>
+    <p class="subtitle">How CraftMatch eliminates platform disintermediation through masked quote negotiation, atomic 20% deposit locks, additive extra charges, and 48-hour auto-release.</p>
+  </div>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 1000 660" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#5C5243" />
+        </marker>
+        <marker id="arrow-accent" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#C15A3D" />
+        </marker>
+        <marker id="arrow-gold" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#E6A017" />
+        </marker>
+        <marker id="arrow-success" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#00875A" />
+        </marker>
+      </defs>
+
+      <!-- ACTOR COLUMNS & LIFELINES -->
+      <!-- Client -->
+      <line x1="140" y1="90" x2="140" y2="600" stroke="#D6C8B4" stroke-width="1" stroke-dasharray="4,4" />
+      <rect x="70" y="35" width="140" height="50" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1.2" />
+      <text x="140" y="55" fill="#8A7D6D" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle">CLIENT</text>
+      <text x="140" y="72" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">Customer App</text>
+
+      <!-- Negotiation & Escrow Backend -->
+      <line x1="500" y1="90" x2="500" y2="600" stroke="#D6C8B4" stroke-width="1" stroke-dasharray="4,4" />
+      <rect x="420" y="35" width="160" height="50" rx="8" fill="rgba(193, 90, 61, 0.06)" stroke="#C15A3D" stroke-width="1.4" />
+      <text x="500" y="55" fill="#C15A3D" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle">ENGINE</text>
+      <text x="500" y="72" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="700" text-anchor="middle">Negotiation & Escrow</text>
+
+      <!-- Worker -->
+      <line x1="860" y1="90" x2="860" y2="600" stroke="#D6C8B4" stroke-width="1" stroke-dasharray="4,4" />
+      <rect x="790" y="35" width="140" height="50" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1.2" />
+      <text x="860" y="55" fill="#C15A3D" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle">WORKER</text>
+      <text x="860" y="72" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">Artisan App</text>
+
+      <!-- PHASE 1: PROTECTED BARGAINING (ZONE 1) -->
+      <rect x="50" y="110" width="900" height="150" rx="8" fill="rgba(193, 90, 61, 0.02)" stroke="rgba(193, 90, 61, 0.12)" stroke-width="0.8" />
+      <text x="70" y="128" fill="#C15A3D" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.14em">PHASE 1: PROTECTED IN-APP BARGAINING (PHONE NUMBERS MASKED)</text>
+
+      <!-- Client Posts Job -->
+      <path d="M 140,150 H 490" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <text x="315" y="142" fill="#2C2418" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">1. POST /api/jobs/create (Estimate: GH₵ 70.00)</text>
+
+      <!-- Worker Counter-Offer -->
+      <path d="M 860,185 H 510" fill="none" stroke="#C15A3D" stroke-width="1.2" marker-end="url(#arrow-accent)" />
+      <text x="685" y="177" fill="#C15A3D" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">2. Submit Quote Counter-Offer (GH₵ 75.00)</text>
+
+      <!-- Client Accepts & Pays 20% Deposit -->
+      <path d="M 140,225 H 490" fill="none" stroke="#C15A3D" stroke-width="1.4" marker-end="url(#arrow-accent)" />
+      <text x="315" y="217" fill="#C15A3D" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">3. Accept Quote & Lock 20% Escrow Deposit (GH₵ 15.00)</text>
+
+      <!-- Lock & Unmask -->
+      <path d="M 500,245 H 150" fill="none" stroke="#5C5243" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+      <path d="M 500,245 H 850" fill="none" stroke="#5C5243" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+      <text x="500" y="240" fill="#8A7D6D" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">Unmask Phone Numbers · Status: matched</text>
+
+      <!-- PHASE 2: ON-SITE EXTRA CHARGE FLOW (ZONE 2) -->
+      <rect x="50" y="280" width="900" height="150" rx="8" fill="rgba(230, 160, 23, 0.03)" stroke="rgba(230, 160, 23, 0.15)" stroke-width="0.8" />
+      <text x="70" y="298" fill="#E6A017" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.14em">PHASE 2: ON-SITE SCOPE EXPANSION (ADDITIVE EXTRA CHARGE)</text>
+
+      <!-- Worker Discovers Extra Pipe Needed -->
+      <path d="M 860,325 H 510" fill="none" stroke="#E6A017" stroke-width="1.2" marker-end="url(#arrow-gold)" />
+      <text x="685" y="317" fill="#E6A017" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">4. POST /api/jobs/:id/extra-charges (+GH₵ 30 for new pipe)</text>
+
+      <!-- Client 1-Tap Prompt -->
+      <path d="M 500,355 H 150" fill="none" stroke="#E6A017" stroke-width="1.2" marker-end="url(#arrow-gold)" />
+      <text x="315" y="347" fill="#2C2418" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Prompt 1-Tap Client Approval Modal</text>
+
+      <!-- Client Confirms Extra Charge -->
+      <path d="M 140,390 H 490" fill="none" stroke="#E6A017" stroke-width="1.2" marker-end="url(#arrow-gold)" />
+      <text x="315" y="382" fill="#E6A017" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">5. Approve Extra Charge -> Gross Total = GH₵ 105.00</text>
+
+      <!-- PHASE 3: COMPLETION, SETTLEMENT & AUTO-RELEASE (ZONE 3) -->
+      <rect x="50" y="450" width="900" height="170" rx="8" fill="rgba(0, 135, 90, 0.02)" stroke="rgba(0, 135, 90, 0.12)" stroke-width="0.8" />
+      <text x="70" y="468" fill="#00875A" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.14em">PHASE 3: COMPLETION, 90/10 SPLIT & 48H AUTO-RELEASE</text>
+
+      <!-- Worker Submits Completion Proof -->
+      <path d="M 860,495 H 510" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <text x="685" y="487" fill="#2C2418" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">6. Complete Work & Upload Photo Proof</text>
+
+      <!-- Client Approves Completion -->
+      <path d="M 140,535 H 490" fill="none" stroke="#00875A" stroke-width="1.4" marker-end="url(#arrow-success)" />
+      <text x="315" y="527" fill="#00875A" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">7. Approve Completion (or 48-Hour Auto-Release Inactivity)</text>
+
+      <!-- Split Payout Execution -->
+      <path d="M 500,575 H 850" fill="none" stroke="#00875A" stroke-width="1.4" marker-end="url(#arrow-success)" />
+      <text x="685" y="567" fill="#00875A" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">8. Credit Worker Wallet: GH₵ 94.50 (90%) · Platform Fee: GH₵ 10.50 (10%)</text>
+    </svg>
+  </div>
+
+</body>
+</html>

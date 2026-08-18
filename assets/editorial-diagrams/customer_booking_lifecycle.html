@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CraftMatch — 13-State Job & Escrow Transaction Lifecycle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FFF8F0;
+      --paper-card: #FFFFFF;
+      --ink: #2C2418;
+      --muted: #5C5243;
+      --soft: #8A7D6D;
+      --rule: rgba(44, 36, 24, 0.12);
+      --rule-solid: #D6C8B4;
+      --accent: #C15A3D;
+      --accent-tint: rgba(193, 90, 61, 0.08);
+      --gold: #E6A017;
+      --success: #00875A;
+      --success-tint: rgba(0, 135, 90, 0.08);
+      --danger: #BA1A1A;
+      --danger-tint: rgba(186, 26, 26, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      max-width: 900px;
+    }
+    .eyebrow {
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 38px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .diagram-container {
+      background: var(--paper-card);
+      border: 1px solid var(--rule-solid);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 24px rgba(44, 36, 24, 0.04);
+      max-width: 1140px;
+      width: 100%;
+      overflow-x: auto;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="eyebrow">State Machine · Transaction Lifecycle</div>
+    <h1>13-State Job & Escrow Lifecycle</h1>
+    <p class="subtitle">Complete state transition grammar from initial idempotent request wizard, through in-app price bargaining and 20% escrow locking, to on-site extra charges and split payout release.</p>
+  </div>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 1040 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#5C5243" />
+        </marker>
+        <marker id="arrow-accent" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#C15A3D" />
+        </marker>
+        <marker id="arrow-success" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#00875A" />
+        </marker>
+        <marker id="arrow-danger" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#BA1A1A" />
+        </marker>
+      </defs>
+
+      <!-- PHASE 1: DISCOVERY & QUOTING (Top Row) -->
+      <!-- Connectors: Draft -> Searching -> Matching -> Awaiting Payment -> Matched -->
+      <path d="M 140,90 H 200" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <path d="M 330,90 H 390" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <path d="M 520,90 H 580" fill="none" stroke="#C15A3D" stroke-width="1.2" marker-end="url(#arrow-accent)" />
+      <path d="M 720,90 H 780" fill="none" stroke="#C15A3D" stroke-width="1.4" marker-end="url(#arrow-accent)" />
+
+      <!-- Nodes Row 1 -->
+      <!-- Draft -->
+      <rect x="40" y="60" width="100" height="60" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
+      <text x="55" y="82" fill="#8A7D6D" font-size="7.5" font-family="'Geist Mono', monospace" font-weight="600">STATE 1</text>
+      <text x="55" y="100" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="600">Draft</text>
+
+      <!-- Searching -->
+      <rect x="200" y="60" width="130" height="60" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
+      <text x="215" y="82" fill="#8A7D6D" font-size="7.5" font-family="'Geist Mono', monospace" font-weight="600">STATE 2</text>
+      <text x="215" y="100" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="600">Searching</text>
+      <text x="215" y="112" fill="#5C5243" font-size="8" font-family="'Geist Mono', monospace">Ladder [5..35km]</text>
+
+      <!-- Matching (Bargaining) -->
+      <rect x="390" y="60" width="130" height="60" rx="8" fill="#FFFFFF" stroke="#C15A3D" stroke-width="1.2" />
+      <text x="405" y="82" fill="#C15A3D" font-size="7.5" font-family="'Geist Mono', monospace" font-weight="600">STATE 3 · BARGAINING</text>
+      <text x="405" y="100" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="600">Matching</text>
+      <text x="405" y="112" fill="#5C5243" font-size="8" font-family="'Geist Mono', monospace">Masked Phone</text>
+
+      <!-- Awaiting Payment -->
+      <rect x="580" y="60" width="140" height="60" rx="8" fill="rgba(193, 90, 61, 0.06)" stroke="#C15A3D" stroke-width="1.2" />
+      <text x="595" y="82" fill="#C15A3D" font-size="7.5" font-family="'Geist Mono', monospace" font-weight="600">STATE 4 · ESCROW</text>
+      <text x="595" y="100" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="700">Awaiting Payment</text>
+      <text x="595" y="112" fill="#5C5243" font-size="8" font-family="'Geist Mono', monospace">20% Deposit Prompt</text>
+
+      <!-- Matched (Focal Node) -->
+      <rect x="780" y="55" width="150" height="70" rx="8" fill="rgba(193, 90, 61, 0.10)" stroke="#C15A3D" stroke-width="1.6" />
+      <text x="795" y="77" fill="#C15A3D" font-size="8" font-family="'Geist Mono', monospace" font-weight="700">STATE 5 · LOCKED</text>
+      <text x="795" y="97" fill="#2C2418" font-size="14" font-family="'Geist', sans-serif" font-weight="700">Matched</text>
+      <text x="795" y="112" fill="#5C5243" font-size="8.5" font-family="'Geist Mono', monospace">Escrow Locked / Unmask</text>
+
+      <!-- PHASE 2: WORK EXECUTION (Middle Row) -->
+      <!-- Matched -> On The Way -> Arrived -> In Progress -->
+      <path d="M 855,125 V 190 Q 855,198 847,198 H 780" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <path d="M 640,225 H 560" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <path d="M 420,225 H 340" fill="none" stroke="#C15A3D" stroke-width="1.2" marker-end="url(#arrow-accent)" />
+
+      <!-- On The Way -->
+      <rect x="640" y="195" width="140" height="60" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
+      <text x="655" y="217" fill="#8A7D6D" font-size="7.5" font-family="'Geist Mono', monospace" font-weight="600">STATE 6 · TRANSIT</text>
+      <text x="655" y="235" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="600">On The Way</text>
+      <text x="655" y="247" fill="#5C5243" font-size="8" font-family="'Geist Mono', monospace">GPS Telemetry Stream</text>
+
+      <!-- Arrived -->
+      <rect x="420" y="195" width="140" height="60" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
+      <text x="435" y="217" fill="#8A7D6D" font-size="7.5" font-family="'Geist Mono', monospace" font-weight="600">STATE 7 · ON SITE</text>
+      <text x="435" y="235" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="600">Arrived</text>
+      <text x="435" y="247" fill="#5C5243" font-size="8" font-family="'Geist Mono', monospace">Physical Inspection</text>
+
+      <!-- In Progress (with Extra Charge Callout) -->
+      <rect x="180" y="190" width="160" height="70" rx="8" fill="#FFFFFF" stroke="#C15A3D" stroke-width="1.4" />
+      <text x="195" y="212" fill="#C15A3D" font-size="7.5" font-family="'Geist Mono', monospace" font-weight="600">STATE 8 · EXECUTION</text>
+      <text x="195" y="232" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="700">In Progress</text>
+      <text x="195" y="247" fill="#E6A017" font-size="8.5" font-family="'Geist Mono', monospace">+GH₵ 30 Extra Charge</text>
+
+      <!-- Extra Charge Loop Sub-Box -->
+      <rect x="40" y="280" width="160" height="50" rx="6" fill="rgba(230, 160, 23, 0.08)" stroke="#E6A017" stroke-width="1" stroke-dasharray="3,2" />
+      <text x="50" y="298" fill="#E6A017" font-size="7.5" font-family="'Geist Mono', monospace" font-weight="600">EXTRA CHARGE FLOW</text>
+      <text x="50" y="315" fill="#2C2418" font-size="10" font-family="'Geist', sans-serif">1-Tap Client Approval</text>
+      <path d="M 200,260 V 305 H 200" fill="none" stroke="#E6A017" stroke-width="1" stroke-dasharray="3,2" />
+
+      <!-- PHASE 3: COMPLETION & SETTLEMENT (Bottom Row) -->
+      <!-- In Progress -> Pending Approval -> Completed -> Reviewed -->
+      <path d="M 260,260 V 375 Q 260,383 268,383 H 300" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+      <path d="M 480,410 H 560" fill="none" stroke="#00875A" stroke-width="1.4" marker-end="url(#arrow-success)" />
+      <path d="M 740,410 H 810" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
+
+      <!-- Auto-Release 48h Arc -->
+      <path d="M 390,440 V 465 Q 390,475 400,475 H 640 Q 650,475 650,465 V 440" fill="none" stroke="#8A7D6D" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+      <text x="520" y="470" fill="#8A7D6D" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">48h Inactivity Auto-Release</text>
+
+      <!-- Pending Approval -->
+      <rect x="300" y="380" width="180" height="60" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
+      <text x="315" y="402" fill="#8A7D6D" font-size="7.5" font-family="'Geist Mono', monospace" font-weight="600">STATE 9 · VERIFICATION</text>
+      <text x="315" y="420" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="600">Pending Approval</text>
+      <text x="315" y="432" fill="#5C5243" font-size="8" font-family="'Geist Mono', monospace">Photo Proof Uploaded</text>
+
+      <!-- Completed (Focal Success Node) -->
+      <rect x="560" y="375" width="180" height="70" rx="8" fill="rgba(0, 135, 90, 0.08)" stroke="#00875A" stroke-width="1.6" />
+      <text x="575" y="397" fill="#00875A" font-size="8" font-family="'Geist Mono', monospace" font-weight="700">STATE 10 · SETTLED</text>
+      <text x="575" y="417" fill="#2C2418" font-size="14" font-family="'Geist', sans-serif" font-weight="700">Completed</text>
+      <text x="575" y="432" fill="#00875A" font-size="8.5" font-family="'Geist Mono', monospace">90% Payout / 10% Take-Rate</text>
+
+      <!-- Reviewed -->
+      <rect x="810" y="380" width="140" height="60" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
+      <text x="825" y="402" fill="#8A7D6D" font-size="7.5" font-family="'Geist Mono', monospace" font-weight="600">STATE 11 · REPUTATION</text>
+      <text x="825" y="420" fill="#2C2418" font-size="13" font-family="'Geist', sans-serif" font-weight="600">Reviewed</text>
+      <text x="825" y="432" fill="#5C5243" font-size="8" font-family="'Geist Mono', monospace">1-5★ Multi-Factor Score</text>
+
+      <!-- CANCELLED / DISPUTED TERMINAL STATES (Right Edge) -->
+      <!-- Cancelled -->
+      <rect x="880" y="210" width="130" height="50" rx="8" fill="rgba(186, 26, 26, 0.06)" stroke="#BA1A1A" stroke-width="1" />
+      <text x="895" y="228" fill="#BA1A1A" font-size="7.5" font-family="'Geist Mono', monospace" font-weight="600">STATE 12 · TERMINAL</text>
+      <text x="895" y="245" fill="#2C2418" font-size="12" font-family="'Geist', sans-serif" font-weight="600">Cancelled</text>
+
+      <!-- Disputed -->
+      <rect x="880" y="280" width="130" height="50" rx="8" fill="rgba(186, 26, 26, 0.06)" stroke="#BA1A1A" stroke-width="1" />
+      <text x="895" y="298" fill="#BA1A1A" font-size="7.5" font-family="'Geist Mono', monospace" font-weight="600">STATE 13 · ARBITRATION</text>
+      <text x="895" y="315" fill="#2C2418" font-size="12" font-family="'Geist', sans-serif" font-weight="600">Disputed</text>
+    </svg>
+  </div>
+
+</body>
+</html>
