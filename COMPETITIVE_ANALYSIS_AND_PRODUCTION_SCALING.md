@@ -110,7 +110,7 @@ CraftMatch Latency & Efficiency Benchmarks (RESULTS.md):
 
 | Metric / Dimension | CraftMatch | inDrive / Uber | HandyConnect / Regional | Our Performance |
 |---|---|---|---|---|
-| **Dispatch Model** | Concentric ladder $[5, 10, 20, 35]\text{ km}$ over 3 rounds with top-3 multi-factor scoring. | Batch auction / Dynamic radius dispatch. | Manual operator phone dispatch (1–4 hour lag). | 🟢 **Superior vs. Regional:** Fully automated, sub-50ms scoring eliminates call-center overhead. |
+| **Dispatch Model** | Concentric ladder $[5, 10, 15, 25]\text{ km}$ over 3 rounds with top-3 multi-factor scoring. | Batch auction / Dynamic radius dispatch. | Manual operator phone dispatch (1–4 hour lag). | 🟢 **Superior vs. Regional:** Fully automated, sub-50ms scoring eliminates call-center overhead. |
 | **Efficiency Gain** | **17.2% fewer push notifications per match** (1.18 vs. 1.42) via response-rate weighting. | Highly tuned ML dispatch models. | Unmeasured (broad broadcast spam). | 🟢 **Demonstrated Advantage:** Validated through empirical simulation in `RESULTS.md`. |
 | **Channel Redundancy** | FCM Push Notifications + Supabase Realtime channels. | Push + **Automated SMS + Automated IVR Call**. | Phone calls / WhatsApp text. | 🔴 **Critical Failure Point:** If an artisan in Ayigya has mobile data turned off, FCM fails silently. Needs **SMS/IVR fallback**. |
 | **Cold-Start Market Equity** | Designated **fairness slot** in top-3 cohort for workers with $<5$ jobs. | Promotional surge boosts for new drivers. | Manual favor from operators. | 🟢 **Unique Advantage:** Mathematically counteracts the Gini 0.779 concentration on established artisans. |

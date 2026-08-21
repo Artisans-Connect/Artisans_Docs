@@ -153,7 +153,7 @@ CraftMatch is engineered specifically for **informal, hyper-local two-sided serv
 #### 3.3 Concentric Dynamic Radius Expansion
 - **Research Problem:** Static radius filters eliminate viable matches in dense urban areas.
 - **CraftMatch Implementation:**
-  - Concentric radius expansion steps (`RADIUS_STEPS_KM = [5, 10, 20, 35]` km) across 3 dispatch rounds in [`matchingService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/matchingService.ts).
+  - Concentric radius expansion steps (`RADIUS_STEPS_KM = [5, 10, 15, 25]` km) across 3 dispatch rounds in [`matchingService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/matchingService.ts).
   - Dynamic travel compensation calculation (`CANCELLATION_FEES.TRAVEL_RATE_PER_KM = GH₵ 3.00/km`) based on Haversine distance travelled.
 - **Code Locations:**
   - Concentric Engine: [`matchingService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/matchingService.ts)
@@ -253,7 +253,7 @@ CraftMatch is engineered specifically for **informal, hyper-local two-sided serv
 | **Two-Sided Market Pricing** | **Two-Sided Market Theory (Rochet & Tirole)** | 20% deposit, 10% platform fee, 90% worker payout, transparent cancellation compensation tiers. |
 | **Low-Literacy & Mobile UX** | **Technology Acceptance Model (TAM)** | Landmark-first location (`address_label`), ambient dual-shell switching, simplified live tracking timeline. |
 | **Dual-Identity Cognition** | **Activity Theory** | Contextual reputation porting (`is_verified`, worker stats on client profile), role-aware notification metadata (`group_key`). |
-| **Spatial Matching** | **Spatial Computing / Haversine** | Round-based concentric radius expansion (`[5, 10, 20, 35]` km), location freshness threshold (15 min). |
+| **Spatial Matching** | **Spatial Computing / Haversine** | Round-based concentric radius expansion (`[5, 10, 15, 25]` km), location freshness threshold (15 min). |
 
 ---
 
@@ -272,7 +272,7 @@ CraftMatch is engineered specifically for **informal, hyper-local two-sided serv
 | **Trust** | Cold Start Problem | 1 fairness slot per round + micro-portfolios (`portfolio_urls`) | [`recommendationEngine.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/recommendationEngine.ts#L88) | 100% |
 | **Geo-Spatial** | Battery Drain | 15-minute location freshness window + declared service areas | [`jobLifecycle.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/jobLifecycle.ts) | 100% |
 | **Geo-Spatial** | Informal Addresses | `address_label` landmark input + lat/lng coordinate picker | [`jobs.validator.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/validators/jobs.validator.ts) | 100% |
-| **Geo-Spatial** | Radius Mismatch | Concentric radius expansion (`[5, 10, 20, 35]` km) + travel rate | [`matchingService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/matchingService.ts) | 100% |
+| **Geo-Spatial** | Radius Mismatch | Concentric radius expansion (`[5, 10, 15, 25]` km) + travel rate | [`matchingService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/matchingService.ts) | 100% |
 | **Geo-Spatial** | Availability Staleness | DB constraint `one_active_worker_job_per_worker` active job lock | [`jobsService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/jobsService.ts#L133) | 100% |
 | **Geo-Spatial** | Intermittent Data | Offline caching (`CacheStore`) + HTTP 401 token auto-refresh | [`api_client.dart`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_frontend/lib/core/network/api_client.dart) | 100% |
 | **Circumvention** | High Fees Friction | Managed escrow, 20% deposit, 10% platform fee, 48h auto-release | [`settlementService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/settlementService.ts) | 100% |

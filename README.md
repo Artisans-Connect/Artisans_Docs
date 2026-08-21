@@ -25,6 +25,7 @@ Repo-specific implementation docs live beside the code that owns them. This repo
 - [Product Feature Matrix & MVP Scope Boundaries](PRODUCT_FEATURE_MATRIX.md)
 - [Future TODO, Engineering Backlog & Post-MVP Innovation Roadmap](FUTURE_TODO_AND_ROADMAP_BACKLOG.md)
 - [Manual Testing Runbook & Field Verification Procedures](MANUAL_TESTING_RUNBOOK.md)
+- [User Research & Field Survey Execution Manual (PDF Available)](CRAFTMATCH_SURVEY_INSTRUCTION_MANUAL.md)
 - [Beyond MVP — Future Architecture & Deferred Implementations](architecture/beyond-mvp-future-architecture.md)
 - [Architectural Design: Multi-Day & Multi-Session Bookings](architecture/multi-day-bookings-plan.md)
 - [Diagram Generation & MCP Server Integration Guide](DIAGRAM_GENERATION_AND_MCP_GUIDE.md)

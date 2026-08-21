@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CraftMatch — Survey Execution & Field Enumeration Manual</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 9pt;
+        color: #7A6F62;
+      }
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #2C2418;
+      background-color: #FFFFFF;
+      line-height: 1.45;
+      font-size: 10pt;
+    }
+
+    .cover {
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 90vh;
+      padding: 40px 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    .badge-terracotta { background-color: rgba(193, 90, 61, 0.12); color: #C15A3D; }
+    .badge-gold { background-color: rgba(230, 160, 23, 0.15); color: #B37D0E; }
+    .badge-green { background-color: rgba(0, 135, 90, 0.12); color: #00875A; }
+
+    h1 {
+      font-size: 26pt;
+      font-weight: 800;
+      color: #2C2418;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .subtitle {
+      font-size: 13pt;
+      color: #5C5243;
+      margin-bottom: 24px;
+    }
+
+    .metadata-card {
+      border: 1px solid #E6DEC9;
+      border-radius: 8px;
+      padding: 16px;
+      background-color: #FFFDF9;
+      margin-bottom: 30px;
+    }
+    .metadata-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-size: 9.5pt;
+    }
+    .meta-item strong { color: #2C2418; }
+    .meta-item span { color: #5C5243; }
+
+    h2 {
+      font-size: 15pt;
+      font-weight: 700;
+      color: #C15A3D;
+      border-bottom: 1.5px solid #E6DEC9;
+      padding-bottom: 5px;
+      margin-top: 24px;
+      margin-bottom: 12px;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #2C2418;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+
+    p { margin-bottom: 10px; }
+
+    .callout {
+      background-color: #FFF8F0;
+      border-left: 4px solid #C15A3D;
+      padding: 12px 14px;
+      border-radius: 0 6px 6px 0;
+      margin: 14px 0;
+      font-size: 9.5pt;
+    }
+    .callout-gold {
+      background-color: #FFFDF0;
+      border-left: 4px solid #E6A017;
+    }
+    .callout-green {
+      background-color: #F0FDF4;
+      border-left: 4px solid #00875A;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 9pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #E6DEC9;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #F7EFE4;
+      font-weight: 700;
+      color: #2C2418;
+    }
+    tr:nth-child(even) { background-color: #FFFDF9; }
+
+    .question-card {
+      border: 1px solid #E6DEC9;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background-color: #FFFFFF;
+      page-break-inside: avoid;
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: #C15A3D;
+      font-size: 9.5pt;
+      margin-bottom: 4px;
+    }
+    .q-text {
+      font-weight: 600;
+      color: #2C2418;
+      margin-bottom: 6px;
+    }
+    .q-options {
+      color: #5C5243;
+      font-size: 8.5pt;
+      padding-left: 16px;
+    }
+    .q-options li { margin-bottom: 3px; }
+
+    .step-list {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+    .step-list li {
+      margin-bottom: 6px;
+    }
+
+    .page-break { page-break-after: always; }
+  </style>
+</head>
+<body>
+
+  <!-- COVER / TITLE BLOCK -->
+  <div class="cover">
+    <div>
+      <div class="badge badge-terracotta">CraftMatch Research Protocol</div>
+      <h1>Field Survey & User Research<br>Execution Manual</h1>
+      <div class="subtitle">A Step-by-Step Practical Field Guide for Conducting Two-Sided Market Research in Kumasi & KNUST</div>
+      
+      <div class="metadata-card">
+        <div class="metadata-grid">
+          <div class="meta-item"><strong>Target Geography:</strong> <span>KNUST Campus, Ayigya, Kotei, Gaza, Bomso</span></div>
+          <div class="meta-item"><strong>Target Sample:</strong> <span>150–200 Students/Residents · 30–50 Artisans</span></div>
+          <div class="meta-item"><strong>Survey Duration:</strong> <span>5 to 7 Operational Days</span></div>
+          <div class="meta-item"><strong>Primary Tool:</strong> <span>Tally.so (or Google Forms) + Field Tablets</span></div>
+          <div class="meta-item"><strong>Incentives:</strong> <span>GH₵ 100 MoMo Raffle (Students) / GH₵ 10 Airtime (Artisans)</span></div>
+          <div class="meta-item"><strong>Expected Completion Time:</strong> <span>Under 2.5 Minutes</span></div>
+        </div>
+      </div>
+
+      <div class="callout callout-gold">
+        <strong>Core Philosophy: Keep it Engaging, Relatable & Fast!</strong><br>
+        Nobody wants to fill boring 30-question academic forms. This survey uses hyper-local scenarios (e.g. leaking hostel pipes at night, artisans asking for extra cash on site) to keep users engaged and guarantee a <strong>>85% completion rate</strong>.
+      </div>
+    </div>
+
+    <div>
+      <p style="font-size: 8.5pt; color: #7A6F62;">
+        CraftMatch Research Operations · Department of Computer Science, KNUST · August 2026
+      </p>
+    </div>
+  </div>
+
+  <!-- SECTION 1: OBJECTIVES & STRATEGY -->
+  <h2>1. Survey Purpose & Execution Strategy</h2>
+
+  <p>This manual provides your field team member with the exact steps to launch and manage the CraftMatch survey. The survey serves two vital purposes:</p>
+  
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0;">
+    <div style="border: 1px solid #E6DEC9; padding: 12px; border-radius: 6px; background-color: #FFFDF9;">
+      <h3 style="color: #C15A3D; margin-top: 0;">1. Academic Dissertation Defense</h3>
+      <p style="font-size: 8.5pt; color: #5C5243;">Provides empirical primary data for <strong>Chapter 3 (Need Validation)</strong> and <strong>Chapter 4 (Usability & Trust Acceptance)</strong> of the FYP Dissertation, complementing our simulation benchmark results.</p>
+    </div>
+    <div style="border: 1px solid #E6DEC9; padding: 12px; border-radius: 6px; background-color: #FFFDF9;">
+      <h3 style="color: #00875A; margin-top: 0;">2. Beta Pilot User Acquisition</h3>
+      <p style="font-size: 8.5pt; color: #5C5243;">Captures verified WhatsApp and MoMo numbers of initial early-adopter students and vetted plumbers/electricians for our upcoming closed Kumasi pilot.</p>
+    </div>
+  </div>
+
+  <h3>The Anti-Boredom & High-Completion Design Rules</h3>
+  <ol class="step-list">
+    <li><strong>The 2.5-Minute Ceiling:</strong> Max 7 multiple-choice questions for clients; max 6 questions for artisans. Zero mandatory long essays.</li>
+    <li><strong>Smart Conditional Branching:</strong> The form asks one initial question (*"Who are you?"*), immediately sending students to the Client flow and technicians to the Artisan flow.</li>
+    <li><strong>Relatable Real-World Scenarios:</strong> Formulate questions around real daily frustrations (price inflation, ghosting, safety fears) rather than abstract theory.</li>
+    <li><strong>Upfront Incentive Hook:</strong> Make the reward clear on the very first screen (GH₵ 100 MoMo raffle + GH₵ 20 discount voucher for students; instant GH₵ 10 airtime for artisans).</li>
+  </ol>
+
+  <!-- SECTION 2: HOW TO SET UP ON TALLY.SO -->
+  <h2>2. Step-by-Step Form Setup on Tally.so / Google Forms</h2>
+
+  <p><strong>Recommended Tool:</strong> <a href="https://tally.so">Tally.so</a> (Free, clean mobile UI, supports seamless conditional logic, fast on low-bandwidth Ghanaian mobile data).</p>
+
+  <h3>Form Configuration Settings</h3>
+  <ul class="step-list">
+    <li><strong>Form Title:</strong> <em>"Fixing Home Repairs in Kumasi & KNUST — CraftMatch Quick Survey (2 Mins)"</em></li>
+    <li><strong>Welcome Cover Text:</strong><br>
+      <em>"Ever had a leaking pipe, electrical fault, or broken lock in your hostel/apartment and struggled to find a dependable repairer? Help us fix informal repair services in Kumasi! Takes under 2 minutes. Enter your number at the end for a chance to win GH₵ 100 Mobile Money + GH₵ 20 off your first repair!"</em>
+    </li>
+    <li><strong>Branching Logic:</strong>
+      <ul>
+        <li>If <strong>"Student / Resident / Tenant / Landlord"</strong> $\rightarrow$ Jump to <strong>Section A (Customer Flow)</strong>.</li>
+        <li>If <strong>"Artisan / Technician / Repairer"</strong> $\rightarrow$ Jump to <strong>Section B (Artisan Flow)</strong>.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 3: DEMAND-SIDE QUESTIONNAIRE -->
+  <h2>3. Demand-Side Questionnaire (Students, Residents, Landlords)</h2>
+  <p><em>Target: 150–200 Responses · Time to complete: ~90 seconds</em></p>
+
+  <div class="question-card">
+    <div class="q-header"><span>QUESTION 1 · SEARCH CHANNEL</span><span>Single Choice</span></div>
+    <div class="q-text">When something breaks in your room/apartment (leaking tap, socket fault, lock issue), what is your usual move?</div>
+    <ul class="q-options">
+      <li>Ask the hostel porter / caretaker / security guard</li>
+      <li>Walk around the neighborhood to find a roadside artisan workshop</li>
+      <li>Ask friends on WhatsApp / class group</li>
+      <li>I already have a personal technician's direct phone number</li>
+      <li>Other (please specify)</li>
+    </ul>
+  </div>
+
+  <div class="question-card">
+    <div class="q-header"><span>QUESTION 2 · LATENCY & GHOSTING</span><span>Single Choice</span></div>
+    <div class="q-text">From the moment you discover a fault, how long does it usually take for someone to actually arrive and fix it?</div>
+    <ul class="q-options">
+      <li>⚡ Quick (Under 1 hour)</li>
+      <li>⏱️ Moderate (2 to 4 hours)</li>
+      <li>⏳ Slow (Same day or next day)</li>
+      <li>😤 Painful (Takes days / they promise and never show up)</li>
+    </ul>
+  </div>
+
+  <div class="question-card">
+    <div class="q-header"><span>QUESTION 3 · PRICING OPACITY & SCOPE EXPANSIONS</span><span>Single Choice</span></div>
+    <div class="q-text">Have you ever agreed on a repair price (e.g. GH₵ 50), but once the artisan starts, they say "Bossu, the issue is bigger, add GH₵ 80"?</div>
+    <ul class="q-options">
+      <li>Never — they always stick to the agreed quote</li>
+      <li>Once or twice</li>
+      <li>Almost every single time!</li>
+      <li>I don't even negotiate; they charge whatever they want</li>
+    </ul>
+  </div>
+
+  <div class="question-card">
+    <div class="q-header"><span>QUESTION 4 · TRUST & PERSONAL SAFETY</span><span>1–5 Scale</span></div>
+    <div class="q-text">How comfortable do you feel allowing an unvetted, random artisan into your private living space / hostel room?</div>
+    <ul class="q-options">
+      <li>1 = Very Uncomfortable / Unsafe</li>
+      <li>2 = Somewhat Unsafe</li>
+      <li>3 = Neutral (as long as someone else is around)</li>
+      <li>4 = Mostly Comfortable</li>
+      <li>5 = Completely Comfortable</li>
+    </ul>
+  </div>
+
+  <div class="question-card">
+    <div class="q-header"><span>QUESTION 5 · ESCROW & IDENTITY VETTING VALIDATION</span><span>Single Choice</span></div>
+    <div class="q-text">If an app matched a Ghana Card-verified artisan in 2 minutes and held a 20% refundable deposit in escrow until you approve the job, would you use it?</div>
+    <ul class="q-options">
+      <li>🔥 Definitely Yes — I need this urgently!</li>
+      <li>🤔 Maybe — depending on how easy it is to use</li>
+      <li>❌ No — I prefer finding artisans myself on the street</li>
+    </ul>
+  </div>
+
+  <div class="question-card">
+    <div class="q-header"><span>QUESTION 6 · ADDITIVE ON-SITE EXTRA CHARGES</span><span>Single Choice</span></div>
+    <div class="q-text">If an unexpected spare part is needed on-site (+GH₵ 30 valve), which payment method do you prefer?</div>
+    <ul class="q-options">
+      <li>📱 1-Tap in-app confirmation added directly to my digital receipt</li>
+      <li>💵 Negotiating cash on the spot directly with the artisan</li>
+    </ul>
+  </div>
+
+  <div class="question-card">
+    <div class="q-header"><span>QUESTION 7 · GEOGRAPHIC CLUSTER</span><span>Dropdown</span></div>
+    <div class="q-text">Which neighborhood in Kumasi do you currently reside in?</div>
+    <ul class="q-options">
+      <li>KNUST Main Campus (Halls of Residence)</li>
+      <li>Ayigya (Hostels / Residential)</li>
+      <li>Kotei</li>
+      <li>Gaza / Brunei Area</li>
+      <li>Bomso / Oforikrom</li>
+      <li>Kentinkrono / Weweso</li>
+      <li>Other Kumasi Zone</li>
+    </ul>
+  </div>
+
+  <div class="question-card" style="border: 1.5px solid #00875A; background-color: #F0FDF4;">
+    <div class="q-header"><span style="color: #00875A;">OPT-IN & INCENTIVE CAPTURE</span><span>Optional</span></div>
+    <div class="q-text">Want a chance to win GH₵ 100 Mobile Money + GH₵ 20 off your first CraftMatch repair?</div>
+    <p style="font-size: 8.5pt; color: #5C5243; margin-top: 4px;">
+      Enter your WhatsApp / Phone Number: [_______________________________]<br>
+      <em>(Used strictly for raffle draw & early beta invite. No spam guaranteed.)</em>
+    </p>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 4: SUPPLY-SIDE QUESTIONNAIRE -->
+  <h2>4. Supply-Side Questionnaire (Artisans & Technicians)</h2>
+  <p><em>Target: 30–50 Artisans · Mode: Hybrid Field-Assisted with Twi Oral Script</em></p>
+
+  <div class="callout callout-green">
+    <strong>Field Enumeration Tip:</strong> When interviewing artisans in Ayigya or Suame Magazine, do not hand them the phone. Greet them warmly, explain the project in Twi, ask the questions conversationally, and tap the answers for them.
+  </div>
+
+  <div class="question-card">
+    <div class="q-header"><span>QUESTION 1 · TRADE CATEGORY</span><span>Single Choice</span></div>
+    <div class="q-text">What is your primary skill or trade?</div>
+    <ul class="q-options">
+      <li>Plumbing / Pipe Fitting</li>
+      <li>Electrical Faults / House Wiring</li>
+      <li>Carpentry / Locks / Furniture</li>
+      <li>Masonry / Tiling / Plastering</li>
+      <li>AC & Refrigerator Repair</li>
+      <li>Painting / POP Ceiling</li>
+      <li>Other Technical Trade</li>
+    </ul>
+  </div>
+
+  <div class="question-card">
+    <div class="q-header"><span>QUESTION 2 · CURRENT WORKLOAD & CAPACITY</span><span>Single Choice</span></div>
+    <div class="q-text">How many repair jobs do you typically complete in a regular week?</div>
+    <ul class="q-options">
+      <li>1 to 3 jobs (Slow weeks)</li>
+      <li>4 to 7 jobs (Steady flow)</li>
+      <li>8 to 14 jobs (Very busy)</li>
+      <li>15+ jobs</li>
+    </ul>
+  </div>
+
+  <div class="question-card">
+    <div class="q-header"><span>QUESTION 3 · CLIENT NON-PAYMENT PAIN POINT</span><span>Single Choice</span></div>
+    <div class="q-text">Have you ever finished a repair job and the customer delayed payment for weeks or refused to pay your balance?</div>
+    <ul class="q-options">
+      <li>Yes, multiple times — it's a major frustration for my business</li>
+      <li>Yes, but only once or twice</li>
+      <li>No, my clients always pay immediately</li>
+    </ul>
+  </div>
+
+  <div class="question-card">
+    <div class="q-header"><span>QUESTION 4 · GHANA CARD VETTING WILLINGNESS</span><span>Single Choice</span></div>
+    <div class="q-text">If CraftMatch sends verified repair jobs directly to your phone and guarantees your money in escrow, would you get verified with your Ghana Card and 2 references?</div>
+    <ul class="q-options">
+      <li>Yes, definitely! I want more serious clients.</li>
+      <li>Maybe — I want to see how the app works first.</li>
+      <li>No — I prefer working with cash only.</li>
+    </ul>
+  </div>
+
+  <div class="question-card">
+    <div class="q-header"><span>QUESTION 5 · PAYOUT PREFERENCE</span><span>Single Choice</span></div>
+    <div class="q-text">How do you prefer receiving your earnings once a job is approved?</div>
+    <ul class="q-options">
+      <li>Instant MTN Mobile Money (MoMo)</li>
+      <li>Instant Telecel Cash / AT Money</li>
+      <li>Direct Bank Transfer</li>
+      <li>Cash in hand on site</li>
+    </ul>
+  </div>
+
+  <div class="question-card">
+    <div class="q-header"><span>QUESTION 6 · PLATFORM TAKE-RATE TOLERANCE</span><span>Single Choice</span></div>
+    <div class="q-text">Would you agree to a small 10% platform fee on jobs that CraftMatch brings directly to you (e.g. You keep GH₵ 90 out of a GH₵ 100 job)?</div>
+    <ul class="q-options">
+      <li>Yes — that is very fair if payment is guaranteed</li>
+      <li>Depends on the size and cost of the job</li>
+      <li>No — I want 100% with zero fees</li>
+    </ul>
+  </div>
+
+  <div class="question-card" style="border: 1.5px solid #C15A3D; background-color: #FFF8F0;">
+    <div class="q-header"><span style="color: #C15A3D;">ARTISAN AIRTIME & ONBOARDING REWARD</span><span>Mandatory</span></div>
+    <div class="q-text">Artisan Name & Mobile Money Number (for instant GH₵ 10 airtime & verified beta listing):</div>
+    <p style="font-size: 8.5pt; color: #5C5243; margin-top: 4px;">
+      Name: [___________________________] Trade: [_________________________]<br>
+      MoMo Number: [________________________] Network: [MTN / Telecel / AT]
+    </p>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 5: FIELD EXECUTION SOP & TWI SCRIPT -->
+  <h2>5. Field Execution SOP & Twi Script for Team Members</h2>
+
+  <h3>A. Online Student Distribution Playbook (Days 1 to 4)</h3>
+  <ol class="step-list">
+    <li><strong>Hostel Broadcasts:</strong> Share the Tally link across KNUST hostel WhatsApp groups (Unity, Africa, Katanga, Independence, Queens, Republic, Evandy, Gaza, Ayigya hostels).</li>
+    <li><strong>Class Rep Networks:</strong> Request departmental course representatives (Engineering, Science, Built Environment, Business) to post in class announcements.</li>
+    <li><strong>Copy Paste WhatsApp Broadcast Message:</strong><br>
+      <div style="background-color: #F7EFE4; padding: 8px 10px; border-radius: 4px; font-family: monospace; font-size: 8pt; margin: 6px 0;">
+        "⚡ <strong>KNUST / Ayigya Residents:</strong> Ever had broken pipes, electrical faults, or lock issues in your room and struggled to get a good repairer? 🚰💡<br><br>
+        Help our final year project build <strong>CraftMatch</strong> to connect students with verified local artisans in 2 mins!<br><br>
+        Takes only <strong>90 seconds</strong> to fill. Stand a chance to win <strong>GH₵ 100 Mobile Money</strong> + GH₵ 20 off your first repair voucher! 🎁👇<br>
+        👉 [INSERT YOUR TALLY LINK HERE]"
+      </div>
+    </li>
+  </ol>
+
+  <h3>B. Field Walk Playbook for Artisans in Ayigya & Suame (Days 3 & 5)</h3>
+  <p>Equip 2 team members with fully charged smartphones with the Tally form open. Target roadside workshops along Ayigya commercial strip, Bomso, and Kotei.</p>
+
+  <div class="callout callout-gold">
+    <strong>Twi Oral Interview Script (Relatable & Respectful):</strong><br>
+    <em>"Agoo, Agya/Master! Me din de [Your Name]. Yɛyɛ engineering students wɔ KNUST. Yɛre-develop mobile app bi a ɛbɛboa ma artisans nya adwuma ntɛm fi campus hostels ne fiefoɔ hɔ, a obiara rentumi nwie adwuma na wamfa sika amma wo. Yɛpɛ sɛ yɛbisa wo nsɛm kakra bi a ɛrennye 2 minutes. Yɛwie pɛ yɛbɛma wo GH₵ 10 airtime wɔ wo MoMo so ntɛm ara."</em>
+  </div>
+
+  <!-- SECTION 6: DATA CLEANING & DISSERTATION INTEGRATION -->
+  <h2>6. Data Cleaning, Fraud Detection & Analysis</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Verification Step</th>
+        <th>Risk Detected</th>
+        <th>Action to Take</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Duplicate Phone Numbers</strong></td>
+        <td>Users submitting multiple entries to game the GH₵ 100 raffle.</td>
+        <td>Deduplicate in Excel/CSV by unique phone number; keep only the first valid entry.</td>
+      </tr>
+      <tr>
+        <td><strong>Speeders (<45 Seconds)</strong></td>
+        <td>Users clicking random radio buttons without reading.</td>
+        <td>Filter out records where completion time is under 45 seconds.</td>
+      </tr>
+      <tr>
+        <td><strong>Straight-Liners</strong></td>
+        <td>Answering "Option A" across every single question.</td>
+        <td>Flag as invalid response and discard from statistical tables.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>How to Map Results Directly into the Dissertation</h3>
+  <ul class="step-list">
+    <li><strong>Chapter 1 (Problem Statement):</strong> Cite % of students experiencing pricing inflation and service delays.</li>
+    <li><strong>Chapter 3 (System Analysis):</strong> Insert charts on baseline search channels and trust deficits as empirical proof for the 20% escrow model.</li>
+    <li><strong>Chapter 4 (Usability Testing):</strong> Present Likert scale acceptance data for Ghana Card verification and 1-tap extra charges.</li>
+    <li><strong>Appendix C (Research Instrument):</strong> Attach this finalized questionnaire catalog as formal academic documentation.</li>
+  </ul>
+
+</body>
+</html>

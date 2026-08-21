@@ -141,7 +141,7 @@ We also thank the informal artisans, technicians, and student residents in Ayigy
 - **Figure 3.4:** UML Sequence Diagram for Ghana Card Artisan Verification Handoff
 - **Figure 3.5:** Entity Relationship Diagram (ERD) of the Supabase PostgreSQL Schema
 - **Figure 4.1:** CraftMatch Decoupled System Architecture and Gateway Topology
-- **Figure 4.2:** Concentric Spatial Dispatch Ladder Diagram ($[5, 10, 20, 35]\text{ km}$)
+- **Figure 4.2:** Concentric Spatial Dispatch Ladder Diagram ($[5, 10, 15, 25]\text{ km}$)
 - **Figure 4.3:** Live Map Discovery and Navigation Interface (Flutter Client)
 - **Figure 4.4:** Real-Time Protected Price Bargaining & Extra Charge Alert Flow
 - **Figure 4.5:** Ranking Latency vs. Candidate Pool Size (Empirical Benchmark)
@@ -157,7 +157,7 @@ We also thank the informal artisans, technicians, and student residents in Ayigy
 - **Table 4.1:** Master Database Data Dictionary (Core Relational Entities)
 - **Table 4.2:** Dispatch Quality Metrics across Graded Baseline Ladder (Simulation Results)
 - **Table 4.3:** Single-Factor and Multi-Factor Weight Sensitivity & Ablation Analysis
-- **Table 4.4:** Automated Backend Verification & Integration Test Suite Results (24/24 Passed)
+- **Table 4.4:** Automated Backend Verification & Integration Test Suite Results (28/28 Passed)
 
 ---
 
@@ -436,7 +436,7 @@ In the existing informal system in Kumasi:
 ### 3.5 Analysis of the Proposed CraftMatch System
 CraftMatch replaces the broken informal sequence with an **automated, managed lifecycle**:
 1. **Client Job Posting:** Client specifies trade category, landmark address, budget tier, and photos via an idempotent 5-step wizard.
-2. **Algorithmic Concentric Dispatch:** System searches active artisans in expanding radii ($[5, 10, 20, 35]\text{ km}$), scoring them on proximity, responsiveness, rating, and reliability, with a fairness slot for new artisans.
+2. **Algorithmic Concentric Dispatch:** System searches active artisans in expanding radii ($[5, 10, 15, 25]\text{ km}$), scoring them on proximity, responsiveness, rating, and reliability, with a fairness slot for new artisans.
 3. **Protected Price Bargaining:** Artisans submit structured quotes; client and artisan negotiate in-app while phone numbers remain masked.
 4. **Escrow Deposit Lock:** Client accepts quote; a 20% booking deposit is locked in escrow, revealing artisan contact details and initiating live GPS navigation.
 5. **On-Site Additive Extra Charges:** If unexpected materials are required, artisan submits an additive charge (+GH₵ 30) requiring 1-tap client approval.
@@ -454,7 +454,7 @@ CraftMatch replaces the broken informal sequence with an **automated, managed li
 | **Verification** | FR-03 | Portal administrators can inspect ID front/back, selfie photo, reference status, and approve/reject applications. | Admin |
 | **Job Posting** | FR-04 | Clients can post idempotent service requests with category, landmark address, GPS coordinates, and budget tier. | Client |
 | **Smart Search** | FR-05 | System parses natural-language Ghanaian trade queries (e.g. "pop ceiling", "generator") using Gemini 3.5 Flash AI with regex fallback. | Client |
-| **Dispatch** | FR-06 | Dispatch engine executes 3-round concentric search ladder ($[5, 10, 20, 35]\text{ km}$) notifying top-3 scored candidates per round. | System |
+| **Dispatch** | FR-06 | Dispatch engine executes 3-round concentric search ladder ($[5, 10, 15, 25]\text{ km}$) notifying top-3 scored candidates per round. | System |
 | **Bargaining** | FR-07 | Workers can submit counter-offers with phone numbers masked until quote acceptance. | Worker / Client |
 | **Escrow & Wallet** | FR-08 | System locks 20% booking deposit upon quote acceptance and maintains atomic transaction ledgers. | System |
 | **Extra Charges** | FR-09 | Artisans can propose additive extra charges (+GH₵ 30) that update settlement totals upon client authorization. | Worker / Client |
@@ -813,40 +813,40 @@ A reproducible discrete-event simulation harness (`npm run bench`) was executed 
 | **Customer Rating** | 15.8% Top-3 Churn | 9.2% Top-3 Churn | **54.2% Top-3 Churn** |
 
 #### 4.8.2 Automated Test Suite Results
-The automated backend test suite was executed via `npm test` (`tsx --test tests/*.test.ts`).
+The automated backend test suite comprises **28 tests across 7 test files**, executed via `npm test` (`tsx --test tests/*.test.ts`); all pass. Per-test execution times vary by environment and can be read from the test runner output.
 
-#### Table 4.4: Automated Test Execution Log (24/24 Tests Passed)
-| Test Suite / Module | Verified Test Behavior | Result | Execution Time |
-|---|---|---|---|
-| `jobLifecycle.test.ts` | All new jobs open immediately, including scheduled ones | **PASS** | 6.67 ms |
-| `jobLifecycle.test.ts` | Targeted jobs dispatch immediately; untargeted skip round engine | **PASS** | 0.97 ms |
-| `jobLifecycle.test.ts` | Scheduled jobs activate inside configured lead window | **PASS** | 7.52 ms |
-| `jobLifecycle.test.ts` | Active worker jobs block new assignment (`WORKER_HAS_ACTIVE_JOB`) | **PASS** | 1.03 ms |
-| `jobLifecycle.test.ts` | Confirmed scheduled job does not block worker from intermediate jobs | **PASS** | 0.81 ms |
-| `jobLifecycle.test.ts` | Assignment blocking includes approval-pending jobs | **PASS** | 1.02 ms |
-| `jobLifecycle.test.ts` | Reopening after worker cancellation clears stale assignment | **PASS** | 0.98 ms |
-| `jobLifecycle.test.ts` | Recoverable service interruptions can re-enter worker search | **PASS** | 1.12 ms |
-| `jobLifecycle.test.ts` | Terminal cancellations cannot re-enter worker search | **PASS** | 19.89 ms |
-| `matchingService.test.ts`| Only active dispatches block worker from renewed redispatch | **PASS** | 1.97 ms |
-| `matchingService.test.ts`| Matching search window remains open until `expires_at` | **PASS** | 1.32 ms |
-| `matchingService.test.ts`| Invalid matching expiry is treated as expired | **PASS** | 1.02 ms |
-| `notifyService.test.ts` | Job lifecycle notification data includes routing metadata | **PASS** | 15.24 ms |
-| `notifyService.test.ts` | Notification type metadata is stable for first-batch routes | **PASS** | 1.37 ms |
-| `notifyService.test.ts` | Notification data keeps group key for job threading | **PASS** | 1.00 ms |
-| `smartSearch.test.ts` | Matches catalog subcategories, not only category aliases | **PASS** | 15.90 ms |
-| `smartSearch.test.ts` | Returns no catalog match for unrelated queries | **PASS** | 5.55 ms |
-| `smartSearch.test.ts` | Matches named trades regardless of case | **PASS** | 8.99 ms |
-| `smartSearch.test.ts` | Matches natural language trade descriptions | **PASS** | 1.57 ms |
-| `smartSearch.test.ts` | Matches expanded signup trades without needing external AI | **PASS** | 3.25 ms |
-| `smartSearch.test.ts` | Does not invent trades outside active catalog | **PASS** | 3.01 ms |
-| `smartSearch.test.ts` | Returns null for empty search string | **PASS** | 1.63 ms |
-| `workerQuote.test.ts` | Worker quote computes distance cost and ASAP premium | **PASS** | 17.57 ms |
-| `workerQuote.test.ts` | Worker quote rejects stale worker locations ($>15\text{ min}$) | **PASS** | 9.65 ms |
-| `walletService.test.ts` | Wallet transactions maintain audit integrity and reject negative balances | **PASS** | 2,085.98 ms |
-| `negotiationEngine.test.ts` | Bargaining and extra charge notifications metadata is valid | **PASS** | 0.76 ms |
-| `jobLifecycle.test.ts` | `JOB_STATUS` contains `AWAITING_PAYMENT` state validation | **PASS** | 2.30 ms |
-| `notifyService.test.ts` | `buildNotificationData` formats bargaining payloads correctly | **PASS** | 1.13 ms |
-| **Summary:** | **28 Total Tests Executed Across 4 Suites** | **28 PASSED** | **6,620 ms** |
+#### Table 4.4: Automated Backend Test Suite Results (28 tests across 7 files, all passing)
+| Test File | Behavior Verified | Result |
+|---|---|---|
+| `jobLifecycle.test.ts` | All new jobs open immediately, including scheduled ones | **PASS** |
+| `jobLifecycle.test.ts` | Targeted jobs dispatch immediately; untargeted scheduled jobs skip the round engine | **PASS** |
+| `jobLifecycle.test.ts` | Scheduled jobs activate only inside the configured lead window | **PASS** |
+| `jobLifecycle.test.ts` | Only genuinely active worker jobs block a new assignment (`WORKER_HAS_ACTIVE_JOB`) | **PASS** |
+| `jobLifecycle.test.ts` | A confirmed scheduled job never blocks the worker from other assignments | **PASS** |
+| `jobLifecycle.test.ts` | Assignment blocking includes approval-pending jobs to prevent reopen double-booking | **PASS** |
+| `jobLifecycle.test.ts` | Reopening after worker cancellation clears stale assignment and cancellation fields | **PASS** |
+| `jobLifecycle.test.ts` | Recoverable service interruptions can re-enter worker search | **PASS** |
+| `jobLifecycle.test.ts` | Ordinary terminal cancellations cannot re-enter worker search | **PASS** |
+| `jobLifecycle.test.ts` | Only active dispatches block a worker from renewed redispatch | **PASS** |
+| `jobLifecycle.test.ts` | Matching search window remains open until `expires_at` | **PASS** |
+| `jobLifecycle.test.ts` | Missing or invalid matching expiry is treated as expired | **PASS** |
+| `tradeIntentService.test.ts` | Matches a named trade regardless of case | **PASS** |
+| `tradeIntentService.test.ts` | Matches a natural-language trade description | **PASS** |
+| `tradeIntentService.test.ts` | Matches expanded signup trades without needing AI | **PASS** |
+| `tradeIntentService.test.ts` | Does not invent a trade outside the active catalog | **PASS** |
+| `tradeIntentService.test.ts` | Returns null for an empty query | **PASS** |
+| `smartSearchService.test.ts` | Matches current catalog subcategory names, not only hard-coded category aliases | **PASS** |
+| `smartSearchService.test.ts` | Returns no catalog match for unrelated queries | **PASS** |
+| `notificationPayloads.test.ts` | Job-lifecycle notification data includes routing and action metadata | **PASS** |
+| `notificationPayloads.test.ts` | Notification type metadata is stable for first-batch routes | **PASS** |
+| `notificationPayloads.test.ts` | Notification data omits empty optional fields but keeps a group key for jobs | **PASS** |
+| `negotiations.test.ts` | `JOB_STATUS` contains `AWAITING_PAYMENT` | **PASS** |
+| `negotiations.test.ts` | Bargaining and extra-charge notification metadata is correct | **PASS** |
+| `negotiations.test.ts` | `buildNotificationData` formats bargaining payloads correctly | **PASS** |
+| `workerQuoteService.test.ts` | Worker quote uses worker-to-job distance and ASAP premium | **PASS** |
+| `workerQuoteService.test.ts` | Worker quote rejects stale worker locations (>15 min) | **PASS** |
+| `wallet_escrow.test.ts` | Wallet transactions maintain audit integrity and reject negative balances | **PASS** |
+| **Summary** | **28 tests across 7 test files** | **28 PASS** |
 
 ---
 

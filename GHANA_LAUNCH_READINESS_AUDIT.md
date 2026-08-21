@@ -152,7 +152,7 @@ This is a risk-screen, **not legal advice**. Costs and time are “unknown—obt
 
 | Version | Include | Intentionally exclude |
 |---|---|---|
-| **V0: controlled pilot** | Flutter Android app; three categories; one Accra cluster; verified/probation artisans; quote approval; chat/call; active-job location; completion photo; rating; human support; direct payment evidence or licensed-provider-approved simple merchant collection. | Public escrow, wallet/top-ups, automatic payout, loyalty, guarantees, national coverage, unbounded categories. |
+| **V0: controlled pilot** | Flutter Android app; three categories; one KNUST-adjacent cluster; verified/probation artisans; quote approval; chat/call; active-job location; completion photo; rating; human support; direct payment evidence or licensed-provider-approved simple merchant collection. | Public escrow, wallet/top-ups, automatic payout, loyalty, guarantees, national coverage, unbounded categories. |
 | **V1: repeatable paid pilot** | Provider-approved deposit/settlement design; immutable integer ledger; manual maker-checker payout; reconciliation; dispute queue; receipts; B2B maintenance account; referral credit after completed job. | Cash-out, peer transfers, credit, insurance product, automatic dispute resolution. |
 | **V2: scale** | New zones/cities after local liquidity; contract/property portals; scheduled maintenance; delegated payout automation only when controls prove out; analytics/CRM. | Expansion before unit economics and quality remain stable for three months. |
 

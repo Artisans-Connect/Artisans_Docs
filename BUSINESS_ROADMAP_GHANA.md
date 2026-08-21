@@ -22,7 +22,7 @@ The roadmap therefore uses the Flutter app in the waitlist and pilot immediately
 |---|---|---|
 | Onboarding, client job requests, worker quotes/applications, matching, chat, live tracking, verification portal, reviews, receipts, support, admin operations | End-to-end device tests; payment integration; cancellation/replacement/recovery flow; offline/poor-network behaviour; Ghana-specific terms; real-data check of every beta journey | Broader categories/cities, automated guarantees, advanced earnings/payout features, large-scale growth automation |
 
-**Evidence from the current quality checks:** the backend test suite passes (22/22) and the verification portal type-checks and production-builds. Flutter has an established test suite covering the client booking flow, job posting, ratings, worker mapping/navigation, notifications, maps, legal acceptance and errors. The launch gate is a physical-device run of these real Flutter flows against the production-like backend—not completion of the Expo migration.
+**Evidence from the current quality checks:** the backend test suite passes (28/28) and the verification portal type-checks and production-builds. Flutter has an established test suite covering the client booking flow, job posting, ratings, worker mapping/navigation, notifications, maps, legal acceptance and errors. The launch gate is a physical-device run of these real Flutter flows against the production-like backend—not completion of the Expo migration.
 
 ## 1. The business we are building
 
@@ -154,7 +154,7 @@ Invite customers in weekly cohorts of 15–25 **into the existing Flutter app**.
 
 ### Phase 3 — Public launch in the beachhead (Months 5–7)
 
-**Objective:** make the Accra pilot zone repeatable, not merely visible.
+**Objective:** make the Kumasi/KNUST pilot zone repeatable, not merely visible.
 
 Open access gradually by zone and category. Publish what “Verified” means, pricing/quote rules, response standards, an escalation contact, and the exact scope/limits of any workmanship remedy. Make the launch marketing prove the process rather than repeat slogans.
 
@@ -175,11 +175,11 @@ Open access gradually by zone and category. Publish what “Verified” means, p
 
 Expand one variable at a time:
 
-1. A neighbouring Accra zone, **or**
+1. A neighbouring Kumasi zone, **or**
 2. A fourth category in the proven zones, **or**
 3. A B2B/property-manager package.
 
-Do not enter Kumasi or nationwide coverage until the Accra unit works for three consecutive months. Treat each new city as a new marketplace launch with its own supply mapping, pricing research, safety assessment and local partnerships.
+Do not enter a new city (e.g., Accra or Takoradi) or nationwide coverage until the Kumasi/KNUST unit works for three consecutive months. Treat each new city as a new marketplace launch with its own supply mapping, pricing research, safety assessment and local partnerships.
 
 ## 4. Pricing, payments and unit economics
 

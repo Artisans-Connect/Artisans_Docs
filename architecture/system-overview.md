@@ -40,7 +40,7 @@ graph TD
 
 | Surface | Tech Stack & Core Libraries | Primary Technical Responsibility | Codebase Location |
 | --- | --- | --- | --- |
-| **Backend API** | Node.js 18+, Express, TypeScript, Zod, Swagger UI, Axios, Supabase Admin Client | REST API gateway, spatial dispatch matching engine, atomic job state locks, FCM notification dispatch, Paystack integration, rate limiting. | [`artisansApp_backend`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend) |
+| **Backend API** | Node.js 22+, Express, TypeScript, Zod, Swagger UI, Axios, Supabase Admin Client | REST API gateway, spatial dispatch matching engine, atomic job state locks, FCM notification dispatch, Paystack integration, rate limiting. | [`artisansApp_backend`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend) |
 | **Client Frontend** | Flutter 3.22 (Dart 3.4+), `supabase_flutter`, `google_maps_flutter`, `mapbox_maps_flutter`, `geolocator`, `hive` (offline cache), `firebase_messaging` | Multi-platform customer and artisan client app. 5-step job creation wizard, real-time map tracking, quote negotiation, in-app chat, receipts. | [`artisansApp_frontend`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_frontend) |
 | **Verification Portal** | React 18, Vite, TypeScript, Tailwind CSS, Lucide Icons, Supabase JS Client | Administrative governance portal. Ghana Card ID inspection, reference phone verification, audit log tracing, service catalog maintenance. | [`CraftMatch_Verification_Portal`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Verification_Portal) |
 | **Mobile App (Expo)** | React Native, Expo SDK, TypeScript, React Navigation | Native mobile app migration track. | [`CraftMatchExpo`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatchExpo) |
@@ -60,7 +60,7 @@ $$\text{Score} = 0.2730 \cdot \text{DistanceScore} + 0.2947 \cdot \text{Response
 - **Paystack Deposit:** 20% deposit collected upon quote acceptance (`amount = Number(app.total_quote) * 0.20`).
 
 ### 3. Quality & Health Verification Status
-- **Backend API**: 100% test pass rate (`22/22` integration and unit tests passing).
+- **Backend API**: 100% test pass rate (`28/28` integration and unit tests passing).
 - **Verification Portal**: 0 TypeScript compilation errors (`tsc --noEmit`), Vite production build clean.
 - **Frontend App**: Flutter widget & integration test suite passing.
 

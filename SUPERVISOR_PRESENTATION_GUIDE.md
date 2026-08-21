@@ -68,7 +68,7 @@ The job lifecycle strictly enforces 13 distinct status states:
 - **Database Lock Constraint:** PostgreSQL constraint `one_active_worker_job_per_worker` prevents a worker from being assigned multiple active jobs in `WORKER_ASSIGNMENT_BLOCKING_JOB_STATUSES`: `["matched", "on_the_way", "arrived", "in_progress", "termination_requested", "pending_client_approval"]`.
 
 ### Spatial Dispatch & Matching Engine Constants (`MATCHING`)
-- **Concentric Radius Steps (`RADIUS_STEPS_KM`):** `[5, 10, 20, 35]` km expansion per round.
+- **Concentric Radius Steps (`RADIUS_STEPS_KM`):** `[5, 10, 15, 25]` km expansion per round.
 - **Dispatch Parameters:** `MAX_ROUNDS = 3`, `WORKERS_PER_ROUND = 3`, `ROUND_TIMEOUT_MS = 90000ms` (90s).
 - **Location Freshness:** `LOCATION_STALE_MS = 15 * 60 * 1000` (15 minutes). Location updates older than 15 minutes are excluded from dispatch.
 - **ASAP Expiration:** `JOB_EXPIRES_MINUTES = 45` minutes.
@@ -201,6 +201,6 @@ Refer to `BUSINESS_ROADMAP_GHANA.md` for high-level business queries:
 1. **Slide 1: Problem Statement & Vision** (Informal market friction in Kumasi/KNUST vs. CraftMatch managed solution).
 2. **Slide 2: System Architecture** (Walk through the Mermaid / Eraser diagram showing Flutter, React Portal, Node API, Supabase).
 3. **Slide 3: Live Software Demonstration** (Artisan verification flow -> Customer job request -> Worker quote -> Atomic acceptance -> Work completion).
-4. **Slide 4: Code Quality & Testing** (Show 22/22 test suite results, OpenAPI Swagger docs, and clean build logs).
+4. **Slide 4: Code Quality & Testing** (Show 28/28 test suite results, OpenAPI Swagger docs, and clean build logs).
 5. **Slide 5: Business & Regulatory Strategy** (Ghana Card verification compliance, Bank of Ghana PSP integration plan, KNUST campus expansion roadmap).
 6. **Slide 6: Conclusion & Q&A**.
