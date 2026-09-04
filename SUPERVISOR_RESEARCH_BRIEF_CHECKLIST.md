@@ -16,7 +16,7 @@ CraftMatch is engineered specifically for **informal, hyper-local two-sided serv
 | **Trust Model** | Community-anchored, multi-tier identity verification, portable reputation, transparent ratings | [`verificationService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/verificationService.ts), [`CraftMatch_Verification_Portal`](file:///C:/Users/user/Downloads/FinalYearProject/CraftMatch_Verification_Portal) |
 | **Tech Constraint** | Low-bandwidth, intermittent data, landmark-first location, concentric spatial dispatch | [`matchingService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/matchingService.ts), [`api_client.dart`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_frontend/lib/core/network/api_client.dart) |
 | **User Sophistication** | Mixed digital literacy, dual-role fluidity (User can act as Client or Artisan) | [`user_profile_screen.dart`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_frontend/lib/shared/presentation/screens/user_profile_screen.dart), [`profilesService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/profilesService.ts) |
-| **Revenue Risk** | Escrow deposit, protected numbers, direct rebooking, 10% platform fee, 48h auto-release | [`settlementService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/settlementService.ts), [`walletService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/walletService.ts) |
+| **Revenue Risk** | Escrow deposit, protected numbers, direct rebooking, 10% platform fee, 24h auto-release | [`settlementService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/settlementService.ts), [`walletService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/walletService.ts) |
 
 ---
 
@@ -189,7 +189,7 @@ CraftMatch is engineered specifically for **informal, hyper-local two-sided serv
 - **CraftMatch Implementation:**
   - Dual-ledger escrow structure (`job_escrow_balances`, `escrow_ledger`, `user_wallets`, `wallet_transactions` in `008_wallets_and_disputes.sql`).
   - 20% booking deposit collected upon quote acceptance.
-  - 10% platform fee / 90% worker payout held securely until client completion approval or 48-hour auto-release (`autoReleaseService.ts`).
+  - 10% platform fee / 90% worker payout held securely until client completion approval or 24-hour auto-release (`autoReleaseService.ts`).
   - Wallet balance supports instant payouts and audit logging (`walletService.ts`).
 - **Code Locations:**
   - Database Migration: [`008_wallets_and_disputes.sql`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/db/migrations/008_wallets_and_disputes.sql)
@@ -248,7 +248,7 @@ CraftMatch is engineered specifically for **informal, hyper-local two-sided serv
 
 | Research Brief Cluster | Theoretical Framework | CraftMatch System Implementation |
 |---|---|---|
-| **Disintermediation & Anti-Circumvention** | **Transaction Cost Economics (Williamson)** | In-app escrow ledger, instant wallet payout, 48h auto-release, 1-tap rebooking (`requested_worker_id`). |
+| **Disintermediation & Anti-Circumvention** | **Transaction Cost Economics (Williamson)** | In-app escrow ledger, instant wallet payout, 24h auto-release, 1-tap rebooking (`requested_worker_id`). |
 | **Trust & Verification** | **Information Asymmetry (Akerlof)** | Multi-tier identity verification portal, Ghana Card check, micro-portfolios (`portfolio_urls`), multi-factor recommendation score. |
 | **Two-Sided Market Pricing** | **Two-Sided Market Theory (Rochet & Tirole)** | 20% deposit, 10% platform fee, 90% worker payout, transparent cancellation compensation tiers. |
 | **Low-Literacy & Mobile UX** | **Technology Acceptance Model (TAM)** | Landmark-first location (`address_label`), ambient dual-shell switching, simplified live tracking timeline. |
@@ -275,7 +275,7 @@ CraftMatch is engineered specifically for **informal, hyper-local two-sided serv
 | **Geo-Spatial** | Radius Mismatch | Concentric radius expansion (`[5, 10, 15, 25]` km) + travel rate | [`matchingService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/matchingService.ts) | 100% |
 | **Geo-Spatial** | Availability Staleness | DB constraint `one_active_worker_job_per_worker` active job lock | [`jobsService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/jobsService.ts#L133) | 100% |
 | **Geo-Spatial** | Intermittent Data | Offline caching (`CacheStore`) + HTTP 401 token auto-refresh | [`api_client.dart`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_frontend/lib/core/network/api_client.dart) | 100% |
-| **Circumvention** | High Fees Friction | Managed escrow, 20% deposit, 10% platform fee, 48h auto-release | [`settlementService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/settlementService.ts) | 100% |
+| **Circumvention** | High Fees Friction | Managed escrow, 20% deposit, 10% platform fee, 24h auto-release | [`settlementService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/settlementService.ts) | 100% |
 | **Circumvention** | Number Leak | Protected numbers pre-match + real-time in-app bargaining | [`negotiationEngine.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/negotiationEngine.ts) | 100% |
 | **Circumvention** | Repeat Job Leak | 1-tap direct worker rebooking (`requested_worker_id`) | [`jobsService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/jobsService.ts#L175) | 100% |
 | **Circumvention** | Extra Charge Overrides | Additive extra charge calculation (`initialEscrow + totalExtra`) | [`settlementService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/settlementService.ts#L40) | 100% |

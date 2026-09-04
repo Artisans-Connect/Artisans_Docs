@@ -39,7 +39,7 @@
 ### Test Flow 2: Worker Cancellation & Reopen
 - If an assigned artisan cancels while `on_the_way`, the job clears the stale assignment and re-enters the matching pool (`searching`) without requiring the client to repost.
 
-### Test Flow 3: 48-Hour Auto-Release Payout
+### Test Flow 3: 24-hour Auto-Release Payout
 - If a client becomes unresponsive after an artisan submits work completion proof, the `autoReleaseService` cron worker automatically commits the payout after 48 hours, protecting artisan earnings.
 
 ### Test Flow 4: Dispute Escalation & Arbitration

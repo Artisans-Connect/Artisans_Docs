@@ -1,0 +1,60 @@
+<svg viewBox="0 0 800 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Background grid and axes -->
+      <rect x="70" y="50" width="680" height="380" rx="8" fill="rgba(44, 36, 24, 0.02)" stroke="#D6C8B4" stroke-width="1" />
+      
+      <!-- Quadrant Dividing Lines -->
+      <line x1="410" y1="50" x2="410" y2="430" stroke="#D6C8B4" stroke-width="1" stroke-dasharray="4,4" />
+      <line x1="70" y1="240" x2="750" y2="240" stroke="#D6C8B4" stroke-width="1" stroke-dasharray="4,4" />
+
+      <!-- Quadrant Titles -->
+      <text x="240" y="80" fill="#8A7D6D" font-size="10" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle">QUADRANT 2: HIGH TECH, LOW OPS</text>
+      <text x="580" y="80" fill="#C15A3D" font-size="10" font-family="'Geist Mono', monospace" font-weight="700" text-anchor="middle">QUADRANT 1: MARKET DOMINATORS</text>
+      <text x="240" y="415" fill="#8A7D6D" font-size="10" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle">QUADRANT 3: FRAGILE DIRECTORIES</text>
+      <text x="580" y="415" fill="#8A7D6D" font-size="10" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle">QUADRANT 4: HIGH OPS, LOW TECH</text>
+
+      <!-- Axis Labels -->
+      <text x="410" y="475" fill="#2C2418" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle">Operational Delivery & Field Execution →</text>
+      <text x="25" y="240" fill="#2C2418" font-size="11" font-family="'Geist', sans-serif" font-weight="600" text-anchor="middle" transform="rotate(-90 25 240)">Technical Sophistication & Algorithmic Security →</text>
+
+      <!-- Competitor Nodes -->
+      <!-- CraftMatch Today (High Tech, Med Ops) -->
+      <circle cx="320" cy="115" r="10" fill="rgba(193, 90, 61, 0.2)" stroke="#C15A3D" stroke-width="2" />
+      <circle cx="320" cy="115" r="4" fill="#C15A3D" />
+      <text x="338" y="112" fill="#2C2418" font-size="12" font-family="'Geist', sans-serif" font-weight="700">CraftMatch (Current Build)</text>
+      <text x="338" y="126" fill="#C15A3D" font-size="9" font-family="'Geist Mono', monospace">Sub-50ms Dispatch / Escrow Ledger</text>
+
+      <!-- Target CraftMatch Production Target -->
+      <circle cx="670" cy="85" r="12" fill="rgba(0, 135, 90, 0.2)" stroke="#00875A" stroke-width="2" />
+      <circle cx="670" cy="85" r="5" fill="#00875A" />
+      <text x="670" y="65" fill="#00875A" font-size="12" font-family="'Geist', sans-serif" font-weight="700" text-anchor="middle">CraftMatch (Production Goal)</text>
+      <text x="670" y="110" fill="#00875A" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">WhatsApp Bot + 30-Day Warranty</text>
+
+      <!-- Trajectory Arrow -->
+      <path d="M 335,115 Q 500,100 650,88" fill="none" stroke="#C15A3D" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-accent)" />
+
+      <!-- Competitor: Urban Company -->
+      <circle cx="690" cy="100" r="7" fill="#5C5243" />
+      <text x="702" y="104" fill="#5C5243" font-size="10" font-family="'Geist', sans-serif">Urban Company ($2.8B)</text>
+
+      <!-- Competitor: inDrive -->
+      <circle cx="580" cy="160" r="7" fill="#5C5243" />
+      <text x="592" y="164" fill="#5C5243" font-size="10" font-family="'Geist', sans-serif">inDrive (In-App Bargaining)</text>
+
+      <!-- Competitor: SweepSouth -->
+      <circle cx="610" cy="185" r="7" fill="#5C5243" />
+      <text x="622" y="189" fill="#5C5243" font-size="10" font-family="'Geist', sans-serif">SweepSouth</text>
+
+      <!-- Competitor: HandyConnect Ghana -->
+      <circle cx="510" cy="330" r="7" fill="#5C5243" />
+      <text x="522" y="334" fill="#5C5243" font-size="10" font-family="'Geist', sans-serif">HandyConnect Ghana</text>
+
+      <!-- Competitor: Yellow Helmet / Static Directories -->
+      <circle cx="180" cy="360" r="7" fill="#8A7D6D" />
+      <text x="192" y="364" fill="#8A7D6D" font-size="10" font-family="'Geist', sans-serif">Yellow Helmet / Phone Directories</text>
+
+      <defs>
+        <marker id="arrow-accent" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#C15A3D" />
+        </marker>
+      </defs>
+    </svg>

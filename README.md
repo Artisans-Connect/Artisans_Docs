@@ -16,6 +16,7 @@ Repo-specific implementation docs live beside the code that owns them. This repo
 ## Start here
 
 - [Final Year Project Dissertation Manuscript (Full 5 Chapters)](DISSERTATION_MANUSCRIPT.md)
+- [3-Minute Showstopper Defense Presentation & CS Speech Script](THREE_MINUTE_DEFENSE_PITCH.md)
 - [Competitive Analysis, Build & Delivery Pipeline, and Production Scaling Strategy](COMPETITIVE_ANALYSIS_AND_PRODUCTION_SCALING.md)
 - [Ghana Launch Readiness, Market Entry & Failure-Risk Audit](GHANA_LAUNCH_READINESS_AUDIT.md)
 - [Ghana Business Roadmap & Commercial Strategy](BUSINESS_ROADMAP_GHANA.md)

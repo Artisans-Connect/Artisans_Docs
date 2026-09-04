@@ -72,7 +72,7 @@
 
       <!-- PHASE 3: COMPLETION, SETTLEMENT & AUTO-RELEASE (ZONE 3) -->
       <rect x="50" y="450" width="900" height="170" rx="8" fill="rgba(0, 135, 90, 0.02)" stroke="rgba(0, 135, 90, 0.12)" stroke-width="0.8" />
-      <text x="70" y="468" fill="#00875A" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.14em">PHASE 3: COMPLETION, 90/10 SPLIT & 48H AUTO-RELEASE</text>
+      <text x="70" y="468" fill="#00875A" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.14em">PHASE 3: COMPLETION, 90/10 SPLIT & 24h AUTO-RELEASE</text>
 
       <!-- Worker Submits Completion Proof -->
       <path d="M 860,495 H 510" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
@@ -80,7 +80,7 @@
 
       <!-- Client Approves Completion -->
       <path d="M 140,535 H 490" fill="none" stroke="#00875A" stroke-width="1.4" marker-end="url(#arrow-success)" />
-      <text x="315" y="527" fill="#00875A" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">7. Approve Completion (or 48-Hour Auto-Release Inactivity)</text>
+      <text x="315" y="527" fill="#00875A" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">7. Approve Completion (or 24-hour Auto-Release Inactivity)</text>
 
       <!-- Split Payout Execution -->
       <path d="M 500,575 H 850" fill="none" stroke="#00875A" stroke-width="1.4" marker-end="url(#arrow-success)" />

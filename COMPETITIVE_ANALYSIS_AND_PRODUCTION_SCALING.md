@@ -12,23 +12,7 @@
 
 To successfully scale CraftMatch into a high-volume, commercially viable home services marketplace in Ghana, we evaluated our **technical build, delivery architecture, client distribution channels, anti-disintermediation mechanisms, and regulatory financial rails** against the world's most successful gig economy platforms.
 
-```mermaid
-quadrantChart
-    title Marketplace Value Matrix: Engineering Sophistication vs Operational Scalability
-    x-axis Low Operational Delivery --> High Operational Delivery
-    y-axis Low Tech Sophistication --> High Tech Sophistication
-    quadrant-1 Market Dominators (Urban Company)
-    quadrant-2 High Tech, Low Ops (CraftMatch Today)
-    quadrant-3 Fragile Directories (Yellow Helmet, Yellow Pages)
-    quadrant-4 High Ops, Low Tech (HandyConnect, Concierge)
-    "CraftMatch (Current)": [0.38, 0.85]
-    "CraftMatch (Production Target)": [0.88, 0.92]
-    "Urban Company": [0.92, 0.90]
-    "inDrive": [0.75, 0.70]
-    "HandyConnect": [0.65, 0.25]
-    "Yellow Helmet / Directories": [0.20, 0.15]
-    "SweepSouth": [0.80, 0.65]
-```
+![Marketplace Value Matrix: Engineering Sophistication vs Operational Scalability](assets/editorial-diagrams/svg/marketplace_quadrant_matrix.svg)
 
 ### Core Strategic Verdict
 CraftMatch possesses an **exceptionally strong software engineering foundation** (sub-50ms spatial matching, in-app protected bargaining, 13-state transactional state machine, 32-byte cryptographic handoff tokens, and offline caching). However, to transition to a venture-scale production business, the platform must bridge **four critical operational and distribution gaps**:
@@ -43,26 +27,7 @@ CraftMatch possesses an **exceptionally strong software engineering foundation**
 
 ### Pillar 1: Client Build, Packaging & Distribution Pipeline
 
-```mermaid
-flowchart TD
-    subgraph Multi-Surface Client Distribution
-        F_AND[Android APK / Play Store]
-        F_IOS[iOS App Store / TestFlight]
-        F_PWA[Progressive Web App - Edge CDN]
-        W_BOT[WhatsApp Conversational Bot - Production Target]
-    end
-
-    subgraph Core Platform Backend
-        API[Express.js / TypeScript Gateway]
-        DB[(Supabase PostgreSQL 14.5)]
-    end
-
-    F_AND -->|REST / JWT| API
-    F_IOS -->|REST / JWT| API
-    F_PWA -->|PWA Service Worker| API
-    W_BOT -->|Webhook Trigger| API
-    API --> DB
-```
+![Decoupled System Architecture Topology](assets/editorial-diagrams/svg/system_architecture.svg)
 
 | Dimension | CraftMatch (Current Implementation) | Regional Competitors *(HandyConnect / SweepSouth)* | Global Leaders *(Urban Company / inDrive)* | Strategic Assessment & Recommendations |
 |---|---|---|---|---|
@@ -75,19 +40,7 @@ flowchart TD
 
 ### Pillar 2: Supply-Side (Artisan) Onboarding & Identity Delivery
 
-```mermaid
-flowchart LR
-    subgraph CraftMatch Verification Delivery
-        A[Artisan Mobile App] -->|32-Byte Token| B[React Web Portal]
-        B -->|Ghana Card + Selfie| C[Admin Inspection Queue]
-        C -->|Manual Review| D[Role Elevation: Worker]
-    end
-
-    subgraph Scaled Commercial Delivery (Target)
-        E[Physical Artisan Hub - Kumasi] -->|In-Person Practical Test| F[Automated KYC: Smile ID]
-        F -->|Branded Uniform & Toolkit| G[Instant Activation]
-    end
-```
+![Ghana Card Artisan Verification Sequence](assets/editorial-diagrams/svg/artisan_verification_sequence.svg)
 
 | Dimension | CraftMatch Implementation | Urban Company / SweepSouth Playbook | Where We Stand |
 |---|---|---|---|
@@ -119,36 +72,13 @@ CraftMatch Latency & Efficiency Benchmarks (RESULTS.md):
 
 ### Pillar 4: Pricing, Negotiation & Anti-Disintermediation Defense
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor C as Client
-    participant App as CraftMatch App
-    actor W as Worker
-
-    Note over C,W: Phase 1: Protected Bargaining
-    C->>App: Post Request (Estimated Budget: GH₵ 70)
-    W->>App: Counter-Offer Quote (GH₵ 75)
-    Note over App: Phone numbers MASKED to prevent bypass
-    C->>App: Accept Quote (20% Escrow Deposit Locked)
-    
-    Note over C,W: Phase 2: Live Navigation & Work
-    App-->>C: Reveal Worker Phone & Live GPS Route
-    W->>App: Additive Extra Charge (+GH₵ 30 for replacement pipe)
-    C->>App: 1-Tap Extra Charge Approval
-    
-    Note over C,W: Phase 3: Settlement & Auto-Release
-    W->>App: Upload Completion Photo Proof
-    C->>App: Approve Work Done
-    App->>W: Release 90% Payout to Wallet (10% Platform Take-Rate)
-    Note over App: If client is silent for 48h -> Auto-Release triggers
-```
+![In-App Protected Bargaining & Escrow Settlement Sequence](assets/editorial-diagrams/svg/negotiation_and_settlement.svg)
 
 | Feature | CraftMatch | inDrive | TaskRabbit | Urban Company | Why CraftMatch Wins or Loses |
 |---|---|---|---|---|---|
 | **Price Negotiation** | In-app counter-offers (`negotiationEngine.ts`) with masked contact details. | Real-time passenger-driver fare bidding. | Fixed hourly rates set by tasker. | Standardized catalog with algorithmically fixed rate cards. | 🟢 **Wins on Flexibility:** Home repairs vary greatly; fixed taxi pricing fails for complex repairs. |
 | **On-Site Scope Changes** | Additive extra charges (+GH₵ 30) with 1-tap client approval. | N/A (Standardized). | Manual tasker expense addition. | Formal add-on item menu in app. | 🟢 **Wins on Field Reality:** Solves the #1 reason artisans abandon platforms (unforeseen material costs). |
-| **Escrow & Auto-Release** | 20% deposit locked upon match + 48-hour auto-release. | Cash direct to driver. | Credit card pre-auth + capture on completion. | Full upfront digital payment + 30-day warranty. | 🟢 **Balanced Security:** Protects workers from client ghosting while keeping barrier to entry low. |
+| **Escrow & Auto-Release** | 20% deposit locked upon match + 24-hour auto-release. | Cash direct to driver. | Credit card pre-auth + capture on completion. | Full upfront digital payment + 30-day warranty. | 🟢 **Balanced Security:** Protects workers from client ghosting while keeping barrier to entry low. |
 | **Repeat Disintermediation** | Relies on transaction convenience & history tracking. | High leakage on repeat trips. | Penalizes off-platform contact sharing. | **30-Day Free Rework Warranty & Insurance Cover**. | 🔴 **Major Gap:** Once contact details are exchanged for Job 1, users bypass for Job 2 unless we offer **Workmanship Warranty**. |
 
 ---
@@ -181,24 +111,7 @@ sequenceDiagram
 
 ## 4. Where We Fall Short & What Must Be Built to Scale
 
-```mermaid
-flowchart TD
-    subgraph Immediate Production Blockers (Next 30 Days)
-        B1[1. Live MoMo STK Push & Instant Disbursement<br/>Integrate Hubtel/Paystack Rails]
-        B2[2. SMS / WhatsApp Dispatch Fallback<br/>Alert workers when mobile data is off]
-        B3[3. Legal PSP Escrow Structure<br/>Shift funds custody to licensed BoG partner]
-    end
-
-    subgraph Operational & Trust Scaling (Days 30-90)
-        S1[4. 30-Day Workmanship Warranty<br/>Platform-backed rework guarantee to stop bypass]
-        S2[5. Physical Kumasi Artisan Onboarding Kiosk<br/>In-person trade vetting at KNUST/Ayigya hub]
-        S3[6. WhatsApp Business Conversational Booking<br/>Zero-install customer request funnel]
-    end
-
-    B1 --> S1
-    B2 --> S2
-    B3 --> S3
-```
+![Production Scaling Roadmap & Core Operational Milestones](assets/editorial-diagrams/svg/customer_booking_lifecycle.svg)
 
 ### The 6 Key Gaps to Address:
 

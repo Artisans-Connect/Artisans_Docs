@@ -111,7 +111,7 @@ This is a risk-screen, **not legal advice**. Costs and time are “unknown—obt
 | Priority | Ghana-specific issue | Why it can fail | Required mitigation |
 |---:|---|---|---|
 | Critical | Funds code goes live before legal/provider approval | Code includes wallet top-up, escrow balances, payout and callback claims. A provider payment success does not itself authorise custody. | Feature-flag all wallet/escrow/payout UI/routes; provider sandbox + legal approval + reconciled pilot first. |
-| Critical | Payout data marked verified in test mode | Enables wrong-recipient payout/fraud. | Remove default verification; encrypted/least-privilege details; provider ownership validation; manual maker-checker; 24–48h change hold. |
+| Critical | Payout data marked verified in test mode | Enables wrong-recipient payout/fraud. | Remove default verification; encrypted/least-privilege details; provider ownership validation; manual maker-checker; 24–24h change hold. |
 | Critical | Identity documents in cloud storage | Ghana Card/selfie compromise is irreparable and destroys trust. | Private bucket, signed URLs, admin MFA, role audits, malware scanning, retention/deletion, download watermark/logging, DPIA. |
 | High | Network, callback and push unreliability | Mobile data outages and app background limits will break checkout returns, tracking and FCM. | Backend is source of truth; verify server-to-server; idempotency; pending screens with retry/poll; WhatsApp/SMS/call fallback. |
 | High | Android diversity/data cost | Low-end devices, storage pressure and high data costs punish heavy maps/media/realtime. | Android first; compressed uploads; optional media; map fallback to landmark/address; avoid continuous tracking outside active job. |

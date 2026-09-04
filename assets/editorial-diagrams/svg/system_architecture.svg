@@ -94,7 +94,7 @@
       <rect x="525" y="285" width="160" height="70" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
       <text x="540" y="305" fill="#E6A017" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.1em">ESCROW & WALLET</text>
       <text x="540" y="323" fill="#2C2418" font-size="12" font-family="'Geist', sans-serif" font-weight="600">Settlement Ledger</text>
-      <text x="540" y="340" fill="#5C5243" font-size="9.5" font-family="'Geist Mono', monospace">20% Hold + 48h Release</text>
+      <text x="540" y="340" fill="#5C5243" font-size="9.5" font-family="'Geist Mono', monospace">20% Hold + 24h Release</text>
 
       <!-- Identity Verification Service -->
       <rect x="705" y="285" width="165" height="70" rx="8" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1" />

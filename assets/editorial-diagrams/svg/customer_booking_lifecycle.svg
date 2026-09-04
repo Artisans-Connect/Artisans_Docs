@@ -87,9 +87,9 @@
       <path d="M 480,410 H 560" fill="none" stroke="#00875A" stroke-width="1.4" marker-end="url(#arrow-success)" />
       <path d="M 740,410 H 810" fill="none" stroke="#5C5243" stroke-width="1.2" marker-end="url(#arrow)" />
 
-      <!-- Auto-Release 48h Arc -->
+      <!-- Auto-Release 24h Arc -->
       <path d="M 390,440 V 465 Q 390,475 400,475 H 640 Q 650,475 650,465 V 440" fill="none" stroke="#8A7D6D" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)" />
-      <text x="520" y="470" fill="#8A7D6D" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">48h Inactivity Auto-Release</text>
+      <text x="520" y="470" fill="#8A7D6D" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">24h Inactivity Auto-Release</text>
 
       <!-- Pending Approval -->
       <rect x="300" y="380" width="180" height="60" rx="8" fill="#FFFFFF" stroke="#D6C8B4" stroke-width="1" />
