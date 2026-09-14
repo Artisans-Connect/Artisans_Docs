@@ -51,24 +51,31 @@ stateDiagram-v2
   - Rejects/archives competing applications for the same job with status `'rejected'`.
   - Marks worker's status as `'busy'`.
 
-### 5. Live Tracking & Communication
-- **GPS Location Streaming**: Artisan streams location updates via WebSocket or HTTP updates.
+### 5. Live Tracking, Communication & On-Site Extra Charges
+- **GPS Location Streaming**: Artisan streams location updates via Mapbox / Google Maps.
 - **In-App Messaging**: `POST /api/chat/messages` allows encrypted direct communication between customer and assigned artisan.
+- **Additive Extra Charges**:
+  - If unexpected parts or labour are needed on-site, the artisan proposes an extra charge via `POST /api/jobs/:id/extra-charges`.
+  - The customer receives an on-screen alert modal and can review the updated breakdown in `SettlementDetailsCard`.
+  - When the customer pays the outstanding balance via `PaymentCheckoutScreen`, the app securely holds the funds and **returns the customer to `LiveTrackingScreen`** with refreshed balances, preserving access to tracking and ongoing service controls instead of jumping prematurely to review screens.
 
-### 6. Work Completion & Approval
-1. **Worker Submission**: `POST /api/jobs/:id/confirm-work-done`
-   - Worker submits photo proof of completed repair and final cost summary.
-   - Job status transitions to `'work_done_pending'`.
+### 6. Work Completion, Review Stepper & Realtime Redirection
+1. **Worker Submission**: `POST /api/jobs/:id/complete` / `POST /api/jobs/:id/confirm-work-done`
+   - Worker submits photo proof of completed repair, description of work done, and optional warranty notes via `worker_completion_form_screen.dart`.
+   - The worker's session transitions to `WorkerJobPhase.pendingApproval`.
+   - The worker is returned to their Bookings tab which displays `WorkerPendingApprovalScreen` with Step 4 ("Review") active/checked in the phase stepper.
+   - The worker app actively listens to Supabase Realtime and runs background polling to detect client approval.
 2. **Customer Approval**: `POST /api/jobs/:id/approve-completion`
    - Customer verifies completed work and approves completion.
-   - Job status transitions to `'completed'`.
+   - Job status transitions to `'completed'`, and payout release is initiated.
+   - **Worker Auto-Redirection**: As soon as the customer approves, the worker's session detects the `'completed'` status and **automatically redirects the artisan to the Explore screen**, ready to accept new jobs.
 
-### 7. Payment & Review
+### 7. Payment Settlement & Review
 - **Payment Processing**: `POST /api/payments/checkout` (Integrates with Mobile Money / Bank Cards via Paystack/PSP).
 - **Review Submission**: `POST /api/reviews`
-  - Customer rates artisan (1 to 5 stars) and submits feedback.
+  - Once the job is completed and all balances are settled, the customer is prompted to rate the artisan (1 to 5 stars) and submit qualitative feedback.
   - Updates artisan's average rating and total completed job metrics.
 
 ## Owning Repositories
-- **Frontend App**: `artisansApp_frontend` ([`lib/features/job_booking`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_frontend), [`lib/features/matching`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_frontend))
-- **Backend API**: `artisansApp_backend` ([`src/routes/jobs.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/routes/jobs.ts), [`src/services/jobsService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/jobsService.ts))
+- **Frontend App**: `artisansApp_frontend` ([`lib/features/client`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_frontend), [`lib/features/worker`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_frontend))
+- **Backend API**: `artisansApp_backend` ([`src/routes/jobs.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/routes/jobs.ts), [`src/services/jobsService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/jobsService.ts), [`src/services/settlementService.ts`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_backend/src/services/settlementService.ts))

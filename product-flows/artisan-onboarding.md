@@ -33,13 +33,21 @@ sequenceDiagram
 
 ## Detailed Flow Breakdown
 
-### 1. Entry Point & Handoff Token Generation
-- **Client**: Artisan clicks "Become a Verified Artisan" in `artisansApp_frontend` (Flutter).
-- **Backend API**: `POST /api/verification/handoff`
-  - Validates user JWT via `authMiddleware`.
-  - Generates a short-lived cryptographically signed handoff token containing `user_id`, `email`, and expiration timestamp.
-- **Portal Exchange**: `POST /api/verification/handoff/exchange`
-  - Exchanges token for an active application session context in `CraftMatch_Verification_Portal`.
+### 1. Entry Point, Role Selection Guards & Handoff Token Generation
+- **Client App Triggers**:
+  - A new user during sign-up selects their primary role on `RoleSelectionScreen`.
+  - An existing client visits their profile and taps **"Become a Worker"**.
+- **Role Selection Guarding**:
+  - The `RoleSelectionScreen` inspects the user's active profile session.
+  - If the user is already registered as a client, the "Client" card is dynamically disabled (`isDisabled = true`), shows a `"Current Role"` status badge, and cannot be re-selected. The "Worker" card is marked as `"Available"`.
+  - Pre-existing profile data (full name, phone, location, avatar) is automatically pre-filled into the worker onboarding payload.
+- **Direct Dual-Role Promotion (`POST /api/auth/become-worker`)**:
+  - When an existing client completes the worker setup wizard, the client app invokes the specialized `becomeWorker` endpoint.
+  - This avoids `409 PROFILE_EXISTS` conflicts, provisions the worker profile under the same identity, and seamlessly transitions the client to `WorkerShell`.
+- **Portal Verification Handoff**:
+  - Alternatively, when opening the external Verification Portal: `POST /api/verification/handoff` generates a cryptographically signed, short-lived 32-byte handoff token.
+  - `POST /api/verification/handoff/exchange` exchanges the token for prefilled applicant credentials in `CraftMatch_Verification_Portal`.
+  - Upon submitting or viewing existing application status in the portal, a **"Return to App"** action allows the user to return to their mobile/web profile via `window.location.replace` without polluting the browser history.
 
 ### 2. Multi-Step Application Form
 The Verification Portal captures structured verification data across 4 steps:

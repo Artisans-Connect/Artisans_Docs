@@ -26,3 +26,9 @@ CraftMatch implements a unified authentication architecture using **Supabase Aut
 3. **Admin Verification Middleware**:
    - Middleware `requirePortalAdmin` in `artisansApp_backend/src/middleware/admin.ts` enforces that only authenticated users with `portal_admin` or `verification_reviewer` roles can perform administrative operations.
 
+4. **Dual-Role Ambient Switching & Role Promotion Guards**:
+   - **Role Hierarchy**: A single user account can possess both client and worker capabilities.
+   - **Promotion Route**: Existing clients adding a worker profile invoke `POST /api/auth/become-worker`, which provisions worker records without triggering unique email or profile conflicts.
+   - **Selection Guarding**: The frontend `RoleSelectionScreen` prevents clients from selecting or overwriting their existing client role (`isDisabled: true`), displaying visual indicators to streamline the onboarding journey.
+   - **Active Mode**: The active viewport (`client` vs `worker`) is persisted in local session and backend profile (`active_mode`), allowing one-tap switching between client hiring and worker job-fulfillment modes.
+
