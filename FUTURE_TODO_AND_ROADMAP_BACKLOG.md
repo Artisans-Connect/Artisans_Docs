@@ -19,6 +19,7 @@
 6. [Domain 6: Multi-Phase Project & Retainer Contracts](#6-multi-phase-project--retainer-contracts)
 7. [Domain 7: Machine Learning & Dynamic Spatial Dispatch](#7-machine-learning--dynamic-spatial-dispatch)
 8. [Domain 8: Trade Toolkits, Safety Equipment & Micro-Financing](#8-trade-toolkits-safety-equipment--micro-financing)
+9. [Domain 9: Artisan UX Modernization & Multi-Modal Workflow Tools](#9-artisan-ux-modernization--multi-modal-workflow-tools)
 
 ---
 
@@ -183,6 +184,34 @@
 *   **Problem:** Domestic households feel uneasy when un-uniformed technicians enter private residences.
 *   **TODO:**
     - [ ] Issue verified artisans with official CraftMatch high-visibility vests, photo ID lanyards, and shoe covers.
+
+---
+
+## 9. Artisan UX Modernization & Multi-Modal Workflow Tools
+
+### 9.1 Modality-Aware Job Discovery & Radar Categorization
+*   **Problem:** The worker explore board currently presents all nearby job leads in a single flat list without modality separation, making it difficult for artisans to prioritize urgent on-site calls versus bulk workshop drop-offs.
+*   **TODO:**
+    - [ ] Introduce tabbed radar filters on `WorkerRequestsScreen`: *Urgent & Nearby (ASAP)*, *Workshop Drop-offs (Stackable)*, and *Scheduled Bookings*.
+    - [ ] Map visualization for nearby jobs with route distance markers and modality badge styling.
+
+### 9.2 Structured Diagnostic Report & Scoped Pause Flow
+*   **Problem:** When diagnosing a faulty appliance or plumbing fault, artisans currently communicate extra scopes via basic chat text or generic extra charges. There is no formal diagnostic breakdown or time-clock pause mechanism.
+*   **TODO:**
+    - [ ] Implement a **Pause for Diagnostics** action in `WorkerActiveInProgressScreen` that stops billable duration timers while investigation occurs.
+    - [ ] Diagnostic report builder: photographic evidence capture (before opening unit, internal component damage), replacement parts bill of materials, and automated formal quotation submission for client in-app sign-off.
+
+### 9.3 Workshop Operating Hours & Schedule Availability Calendar
+*   **Problem:** Artisans have only a binary online/offline toggle. For workshop drop-offs and forward-scheduled visits, clients need to know workshop opening hours, pickup availability windows, and blocked rest days.
+*   **TODO:**
+    - [ ] Create an artisan operating schedule manager (e.g., Monday–Saturday 08:00–17:00).
+    - [ ] Calendar view for booking slot management, preventing double-bookings on scheduled visit days while allowing concurrent workshop repairs.
+
+### 9.4 Smart Pipeline & Workshop Queue Revenue Forecaster
+*   **Problem:** Artisans managing multiple concurrent workshop repairs lack visibility into pending receivables vs. completed items awaiting customer pickup.
+*   **TODO:**
+    - [ ] Real-time queue metrics on the worker dashboard: *Items Under Repair*, *Awaiting Client Pickup*, and *Total Escrow in Pipeline*.
+    - [ ] Dynamic workload warnings when workshop capacity exceeds optimal turnaround thresholds.
 
 ---
 

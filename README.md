@@ -41,6 +41,30 @@ Repo-specific implementation docs live beside the code that owns them. This repo
 - [Generated Wiki Index](generated-wiki-index.md)
 - [Documentation Maintenance Policy](docs-maintenance-policy.md)
 
+## Legal, Policy & Statutory Compliance Suite (Ghana 2026)
+
+- **[📋 Legal Implementation Plan — Full 18-Document Registry & Policy Surfacing Strategy](legal/LEGAL_IMPLEMENTATION_PLAN.md)** ← Master reference for the entire legal suite
+
+### Complete 18-Document Legal Suite
+- [Master Terms of Service](legal/terms-of-service.md) (Tripartite marketplace, Act 987 payment protection, Labour Act 651, dispute resolution)
+- [Privacy & Personal Data Protection Policy](legal/privacy-policy.md) (Data Protection Act 843, L.I. 2523 Ghana Card zero-scan protocol, DPC compliance)
+- [Artisan Fair Work Charter & Worker Rights](legal/artisan-fair-work-charter.md) (Labour Act 651, fair earnings, occupational safety, anti-harassment, appeal rights)
+- [Client & Consumer Protection Standard](legal/client-consumer-protection.md) (Pricing transparency, workmanship standards, 24h inspection, dispute remedy)
+- [Statutory Compliance & Business Firm Obligations Matrix](legal/statutory-compliance-ghana-2026.md) (BoG Act 987, DPC Act 843, CSA Act 1038, GRA Tax, ORC Act 992)
+- [Independent Contractor Agreement](legal/independent-contractor-agreement.md) (Labour Act 651, GRA TIN/SSNIT self-assessment, non-employment status, due process)
+- [Payment Protection & Settlement Terms](legal/payment-protection-settlement-terms.md) (Act 987 PSP compliance, 10% platform fee, full-amount protected booking, MoMo payout)
+- [Cancellation, Refund & Fee Schedule](legal/cancellation-refund-fee-schedule.md) (Stage-based fees, GH₵ 3/km transit compensation, force majeure)
+- [Property Access, Liability & Indemnity Waiver](legal/property-access-liability-waiver.md) (Mutual indemnity, theft protocol, evidence requirements, insurance)
+- [Location Tracking & Geolocation Consent](legal/location-tracking-consent.md) (Job-phase tracking, 15-min stale threshold, Act 843 minimization)
+- [Biometric & Identity Verification Consent](legal/biometric-identity-consent.md) (Act 843 sensitive data, facial liveness, L.I. 2523 zero-scan protocol)
+- [Community Guidelines & Acceptable Use Policy](legal/community-guidelines.md) (12 report categories, off-platform payment ban, enforcement ladder)
+- [Review & Rating Fairness Policy](legal/review-rating-fairness-policy.md) (Verified 2-way ratings, artisan response right, objective removal rules)
+- [Safety & Emergency Response Protocol](legal/safety-emergency-protocol.md) (112 national emergency call, instant freeze, Act 1038 evidence preservation)
+- [Communication, Notification & Marketing Consent](legal/communication-notification-consent.md) (Transactional vs promotional channels, Act 843 Sec 41, NCA rules)
+- [Account Deletion & Data Portability Procedure](legal/account-deletion-data-portability.md) (Act 843 Sec 33-34, 14-day cooling window, GRA 6-year tax retention)
+- [Verification Portal Reviewer Code of Conduct](legal/verification-portal-reviewer-code-of-conduct.md) (Internal NDA, zero-screenshot rule, Act 843 Sec 43 criminal liability)
+- [Third-Party Services & Open-Source Attributions](legal/third-party-attributions.md) (Paystack, Smile ID, Supabase, Google Maps, Gemini AI, open-source licenses)
+
 ## Maintenance model
 
 Each application repository owns its manually maintained `documentation/README.md` file. This shared docs repository runs a scheduled GitHub Action to confirm every repo still has its documentation file present.
