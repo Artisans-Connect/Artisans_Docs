@@ -54,9 +54,12 @@ $$\text{Score} = 0.2730 \cdot \text{DistanceScore} + 0.2947 \cdot \text{Response
 - **Radius Steps (`RADIUS_STEPS_KM`):** Iterative expansion across `[5, 10, 15, 25]` km radii.
 - **Fairness Slot:** Guarantees new artisans ($\text{total\_jobs} < 5$) are injected into the top candidate pool to eliminate entry barriers.
 
-### 2. Pricing & Deposit Model (`pricingService.ts` & `paymentsService.ts`)
+### 2. Pricing & Settlement Model (`pricingService.ts`, `workerQuoteService.ts` & `settlementService.ts`)
+- **Detailed Specification:** See **[Pricing Intelligence & Engine Specification](pricing-intelligence-and-engine-specification.md)** for complete V1–V5 roadmap, Kumasi transport econometric data, and mobilization formulas.
 - **Base Fee Floor:** Minimum `GH₵ 40.00`; default `GH₵ 60.00` if category fee omitted.
-- **Urgency Premium:** +20% for ASAP jobs (`URGENCY_PREMIUM_PERCENT = 0.20`).
+- **Travel Logistics (V1):** Base Mobilization fee (GH₵12 covering first 2 km) + GH₵3.50/km with Kumasi road correction ($\times 1.35$).
+- **Urgency Premium:** +20% for ASAP jobs (`URGENCY_PREMIUM_PERCENT = 0.20`) applied to service labor only.
+- **Commission Policy:** Platform fee (10%) is levied exclusively on service labor and extra labor charges; **0% commission on travel compensation or material costs**.
 - **Paystack Deposit:** 20% deposit collected upon quote acceptance (`amount = Number(app.total_quote) * 0.20`).
 
 ### 3. Quality & Health Verification Status

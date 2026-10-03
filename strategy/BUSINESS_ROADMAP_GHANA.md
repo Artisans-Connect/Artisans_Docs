@@ -183,18 +183,21 @@ Do not enter a new city (e.g., Accra or Takoradi) or nationwide coverage until t
 
 ## 4. Pricing, payments and unit economics
 
-### Recommended initial payment design
+### Recommended initial payment & pricing design
 
 Use a licensed PSP/EMI or authorised payment partner for MoMo/card/bank collection. CraftMatch should receive its marketplace commission under a documented split/settlement arrangement. Do **not** present the service as escrow, wallet, stored value, or money transfer unless the regulated partner and legal advice specifically support it.
+
+For detailed pricing algorithms, spatial distance models, and V1–V5 roadmap, refer to **[Pricing Intelligence & Engine Specification](../architecture/pricing-intelligence-and-engine-specification.md)**.
 
 For an early repair job:
 
 | Item | Treatment |
 |---|---|
-| Diagnostic/call-out fee | Clearly shown before booking; test whether it is payable upfront or deducted from labour if work proceeds. |
+| Diagnostic / call-out fee | Clearly shown before booking; resolved from category/subcategory base fee. |
 | Labour | Artisan quote approved in-app/WhatsApp record before work. |
+| Travel / Distance logistics | Mobilization fee (GH₵12 for first 2 km) + per-km rate (GH₵3.50/km) with road correction. |
 | Materials | Itemised separately; customer receives receipts where possible. |
-| Platform commission | Deducted from completed artisan labour payment only. |
+| Platform commission | **10% deducted from completed artisan labour payment only (0% commission on travel logistics or materials to prevent taxing artisan out-of-pocket costs).** |
 | Customer protection fee | Introduce only after the remedy policy, payout logic and operations are tested. |
 | Refund/remedy | Determined by a written policy, not an improvised negotiation. |
 

@@ -25,12 +25,12 @@
 
 ## 1. Offline-First Level 4 & Network Resilience
 
-### 1.1 Worker Action Offline Mutation Queue
-*   **Problem:** Currently, only client-side job postings are queued offline via `JobPostQueue`. If an artisan accepts a job or submits a quote in a spotty network zone, the request fails.
-*   **TODO:**
-    - [ ] Implement `WorkerActionQueue` using Hive and Flutter `workmanager`.
-    - [ ] Queue worker quote proposals, status transitions (`on_the_way`, `arrived`, `in_progress`), and completion confirmations offline.
-    - [ ] Background sync queue with exponential backoff on reconnection.
+### 1.1 Worker Action Offline Mutation Queue [COMPLETED]
+*   **Status:** Implemented in `artisansApp_frontend` via `WorkerActionQueue` and `OfflineSyncEngine` (`background_sync_worker.dart`).
+*   **Details:**
+    - [x] Implement `WorkerActionQueue` using SQLite/Drift and Flutter `workmanager`.
+    - [x] Queue worker status transitions (`on_the_way`, `arrived`, `startJob`, `cancelJob`), availability toggles (`toggleAvailability`), and client job postings offline.
+    - [x] Background sync queue with exponential backoff on reconnection (`Workmanager`) and reactive instant foreground sync via `Connectivity()`.
 
 ### 1.2 Chunked Background Photo Upload with Resumable Transfers
 *   **Problem:** Completion photo proof and ID uploads fail when uploading multi-megabyte images over degraded 2G/3G networks in peri-urban Kumasi.
@@ -38,11 +38,11 @@
     - [ ] Implement client-side image compression (compress to $<300\text{ KB}$ WebP before upload).
     - [ ] Implement chunked, resumable S3/Supabase Storage uploads with persistent retry tokens.
 
-### 1.3 Local SQLite / WatermelonDB Multi-Table Sync Engine
-*   **Problem:** Hive key-value caching is fast for single JSON envelopes but cannot execute cross-table joins for offline chat search or filtered transaction histories.
-*   **TODO:**
-    - [ ] Migrate local persistent caching to SQLite / Drift / WatermelonDB.
-    - [ ] Provide full local relational query capabilities for offline chat histories and past job receipts.
+### 1.3 Local SQLite / Drift Multi-Table Sync Engine [COMPLETED]
+*   **Status:** Implemented in `artisansApp_frontend` via `AppDatabase` (Drift).
+*   **Details:**
+    - [x] Migrate local persistent caching from Hive to SQLite / Drift (`AppDatabase`).
+    - [x] Provide local relational query capabilities for `ApiCacheTable`, `WorkerActionsTable`, `JobPostsTable`, `JobDraftsTable`, and `HiddenBookingsTable`.
 
 ### 1.4 Multi-Channel Notification Fallback (SMS & Automated IVR Voice)
 *   **Problem:** Ghanaian artisans frequently disable mobile data to save prepaid bundle balances, missing FCM push notifications during the 90-second dispatch window.

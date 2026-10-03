@@ -40,8 +40,10 @@ stateDiagram-v2
 
 ### 3. Worker Application & Quote Submission
 - **Artisan View**: Available artisans view job details, customer location, and scope.
-- **Quote API**: Artisans submit estimated price quote and estimated duration.
-- **Customer View**: Customer receives real-time notifications of incoming quotes (`GET /api/jobs/:id/applications`).
+- **Quote Calculation (V1)**: The backend calculates quotes using the formula:
+  $$\text{Total Quote} = \text{ServiceCost} + \text{TravelCost} + \text{UrgencyPremium}$$
+  Where $\text{TravelCost} = \text{BaseMobilizationFee (GH₵12)} + \max(0, d_D - 2\text{ km}) \times \text{GH₵3.50/km}$ (with Kumasi road correction $\times 1.35$). See **[Pricing Intelligence & Engine Specification](../architecture/pricing-intelligence-and-engine-specification.md)**.
+- **Customer View**: Customer receives real-time notifications of incoming quotes (`GET /api/jobs/:id/applications`) with itemized labor and logistics breakdown.
 
 ### 4. Atomic Job Acceptance
 - **API Call**: `POST /api/jobs/:id/applications/:applicationId/accept`
@@ -72,9 +74,10 @@ stateDiagram-v2
 
 ### 7. Payment Settlement & Review
 - **Payment Processing**: `POST /api/payments/checkout` (Integrates with Mobile Money / Bank Cards via Paystack/PSP).
-- **Review Submission**: `POST /api/reviews`
-  - Once the job is completed and all balances are settled, the customer is prompted to rate the artisan (1 to 5 stars) and submit qualitative feedback.
-  - Updates artisan's average rating and total completed job metrics.
+- **0% Travel Tax Policy**: Platform commission (10%) is levied exclusively on service labor and approved extra labor charges; the artisan receives **100% of the travel compensation without deductions**.
+- **Bidirectional Reviews**:
+  - Customer rates the artisan (1 to 5 stars) via `POST /api/reviews`.
+  - Artisan rates the customer upon job completion (or from booking history) via `POST /api/reviews/client`.
 
 ## Owning Repositories
 - **Frontend App**: `artisansApp_frontend` ([`lib/features/client`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_frontend), [`lib/features/worker`](file:///C:/Users/user/Downloads/FinalYearProject/artisansApp_frontend))
