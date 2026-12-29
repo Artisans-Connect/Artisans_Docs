@@ -260,6 +260,28 @@ curl -s https://<host>/llms.txt                                      # discovery
 
 ---
 
+### Implementation aid: `agent-ready-web` skill
+
+When this work starts, have the AI coding agent load the **`agent-ready-web`** skill (Agent-Ready Web Architecture Playbook, installed as a user-level skill at `~/.gemini/config/skills/agent-ready-web/SKILL.md`). It's a step-by-step blueprint for this exact work and matches the phases above:
+
+| Skill layer | What it gives us | CraftMatch phase |
+|---|---|---|
+| **Core principle: Permission Separation** | Read/Catalog (public) → Quote/Draft (public, validated, expiring) → Charge/Submit (human-in-the-loop only). | Applies to every phase; matches the `booking_intent_token` deep-link handoff. |
+| **Layer 1: Static & Crawler Discovery** | `llms.txt`, `robots.txt`, `openapi.json`, `.well-known/mcp.json`, `<link rel="alternate">` to `llms.txt`, JSON-LD, a `<noscript>` semantic summary, and an **SPA rewrite guard** so `/mcp`, `/api`, `llms.txt` etc. aren't swallowed by the `index.html` fallback in `vercel.json`. | Phases 1, 3, 6 (directly relevant to the Vite portal and Flutter web on Vercel). |
+| **Layer 2: Business API, Draft Orders & URL Pre-Fill** | One enriched catalog endpoint, expiring server-validated drafts returning a `review_url`, and stateless query pre-fill links. | Phase 4 (public API) + booking intents (Phase 7). |
+| **Layer 3: Public Stateless MCP Server** | Streamable HTTP JSON-RPC `/mcp` with 3–4 focused tools (catalog, quote, create draft, status with PII gated behind a signed token). | Phase 7. |
+| **Layer 4: Progressive WebMCP** | `navigator.modelContext` in-page tools for AI browsers (no-op elsewhere). | Optional, after Phase 7. |
+| **Layer 5: Built-in AI Assistant** | Grounded in-app assistant, structured-output tips for Gemini, server-side validation, rate and cost limits. | Ties into the in-app AI search in the [GEO strategy §5](controlled-ai-search-and-geo-strategy.md#5-in-app-internal-ai-search-architecture). |
+| **Verification Checklist** | Unit tests, build-output checks, live smoke tests of every discovery endpoint, and a post-deploy `npx is-agentic <domain> --json` audit. | Verification experiment below. |
+
+> [!TIP]
+> Prompt the agent with something like: *"Use the agent-ready-web skill to implement Phase 1 and Phase 6 of `architecture/agent-readable-web-and-ai-accessibility.md` for CraftMatch_Verification_Portal."* The Vercel plugin's `is-agentic` skill can then score the deployed domain.
+
+> [!IMPORTANT]
+> The skill is written for generic e-commerce ("products", "stock", "orders"). Map those to CraftMatch terms (trades/services, zone availability, benchmark price ranges, booking intents). **Never** expose artisan PII, live bids or dispatch data through any layer.
+
+---
+
 ## 9. Implementation Checklist
 
 - [ ] Decide public-site approach: Next.js public site vs prerendered Vite routes (ADR required).
@@ -270,9 +292,10 @@ curl -s https://<host>/llms.txt                                      # discovery
 - [ ] Server-rendered JSON-LD (`Organization`, `LocalBusiness`, `Service`, `FAQPage`, `BreadcrumbList`).
 - [ ] `GET /api/v1/public/*` PII-free API, cached + rate-limited, in OpenAPI spec.
 - [ ] Markdown content negotiation (`Accept: text/markdown`, `Vary: Accept`) + optional `.md` URLs.
-- [ ] `/llms.txt` and `/llms-full.txt`.
+- [ ] `/llms.txt` and `/llms-full.txt`, plus `<link rel="alternate">` and a `<noscript>` summary in `index.html`.
+- [ ] `openapi.json` and `.well-known/mcp.json` discovery files; SPA rewrite guard in `vercel.json`.
 - [ ] MCP server with read tools + `create_booking_intent` (human-in-the-loop payment).
-- [ ] Run the agent-readability experiment and record results.
+- [ ] Run the agent-readability experiment and record results; run `npx is-agentic <domain> --json` after deploy.
 - [ ] Update [GEO strategy checklist](controlled-ai-search-and-geo-strategy.md#6-actionable-implementation-checklist) and the [Product Feature Matrix](../strategy/PRODUCT_FEATURE_MATRIX.md) as items ship.
 
 ---
@@ -285,3 +308,4 @@ curl -s https://<host>/llms.txt                                      # discovery
 - [Playwright – Locators](https://playwright.dev/docs/locators) — how browser agents identify and interact with elements.
 - [US CMS Design System – llms.txt](https://design.cms.gov/using-ai/llms-txt/) — a real-world organization publishing an AI documentation index.
 - [Model Context Protocol](https://modelcontextprotocol.io) — standard for exposing tools/actions to agents.
+- **`agent-ready-web` skill** (`~/.gemini/config/skills/agent-ready-web/SKILL.md`) — the step-by-step implementation playbook for this document.
