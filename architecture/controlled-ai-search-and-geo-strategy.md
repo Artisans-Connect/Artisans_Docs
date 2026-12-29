@@ -1,6 +1,8 @@
 # Controlled AI Search & Generative Engine Optimization (GEO) Strategy
 
 > **Core Philosophy:** Position CraftMatch as the authoritative, cited source of truth for skilled trades across modern AI search engines (ChatGPT, Gemini, Perplexity, Apple Intelligence, Google AI Overviews), while strictly protecting proprietary supply data, user privacy, and platform disintermediation defenses.
+>
+> **See also:** [Agent-Readable Web & AI Accessibility](agent-readable-web-and-ai-accessibility.md) — the engineering techniques (SSR, Markdown content negotiation, `llms.txt`, JSON-LD, OpenAPI, MCP) for implementing this strategy.
 
 ---
 
